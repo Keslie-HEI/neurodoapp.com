@@ -12,3 +12,21 @@ p, li { color: var(--text); }
 .soft { color: var(--soft); font-size: 15px; }
 a { color: var(--main); }
 nav.foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); display:flex; flex-wrap: wrap; gap: 16px; font-size: 15px; }
+header a { display:flex; align-items:center; gap:10px; }
+.bow-small { width: 34px; height: auto; }
+.hero { text-align: center; padding: 16px 0 8px; }
+.bow-big { width: 180px; max-width: 60%; height: auto; margin-bottom: 12px; }
+.hero h1 { font-size: 36px; }
+.lead { font-size: 20px; }
+.message { margin: 36px 0; padding: 24px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-align: center; }
+.message .big { font-size: 22px; font-weight: 700; margin: 0 0 8px; }
+.message .quote { font-size: 20px; font-style: italic; margin: 0 0 12px; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+.card p, .card ul { margin: 0; }
+.card ul { padding-left: 20px; }
+.card li { margin: 4px 0; }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 15px; }
