@@ -166,7 +166,8 @@ function hubLines() {
   };
   draw();
   if ("ResizeObserver" in window) {
-    const ro = new ResizeObserver(later);
+    // Drawn inside the observer, which runs after layout and before paint, so the lines never show out of place.
+    const ro = new ResizeObserver(() => draw());
     ro.observe(hub);
     items.forEach((it) => ro.observe(it));
     ro.observe(bow);

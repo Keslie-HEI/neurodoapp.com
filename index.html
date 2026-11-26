@@ -340,20 +340,18 @@
     <div class="panel" role="tabpanel" id="panel-store" aria-labelledby="tab-store" hidden>
       <ol class="steps" role="list" tabindex="0" aria-label="At the store, step by step. Scrolls sideways.">
         <li class="step">
-          <div class="phone" role="img" aria-label="NeuroDo ringing on arrival: Get groceries, 5:12 PM, with a List: Groceries button, then Done, On it, Put it off, Skip today and Someone else did it.">
+          <div class="phone" role="img" aria-label="NeuroDo ringing as you arrive: Groceries, 5:12 PM. It says: You're at the store. Your Groceries list has 6 items. Buttons: Open the list, and Close.">
             <div class="screen" aria-hidden="true">
               <div class="a-status"><span>5:12</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <!-- The app's arrival ring for a store-linked Things to buy list (RingUi.kt AT_STORE, ListScreens.kt AtStoreButtons, Words.kt Ls.atStore). -->
               <div class="a-ring">
                 <div class="a-type"><svg><use href="#i-radio-button"/></svg>Other</div>
-                <div class="a-words">Get groceries</div>
+                <div class="a-words">Groceries</div>
                 <div class="a-time">5:12 PM</div>
-                <div class="a-stack a-gap24">
-                  <span class="a-btn plain full">List: Groceries</span>
-                  <span class="a-btn main full">Done</span>
-                  <span class="a-btn second full">On it</span>
-                  <span class="a-btn plain full">Put it off</span>
-                  <span class="a-btn plain full">Skip today</span>
-                  <span class="a-btn plain full">Someone else did it</span>
+                <p class="a-text a-gap24">You're at the store. Your Groceries list has 6 items.</p>
+                <div class="a-stack tight a-gap12">
+                  <span class="a-btn main full">Open the list</span>
+                  <span class="a-btn plain full">Close</span>
                 </div>
               </div>
             </div>
