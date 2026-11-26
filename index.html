@@ -3,103 +3,690 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuroDo App</title>
-<meta name="description" content="NeuroDo is a life assistant for neurodivergent adults, covering home life and not work. Its core is a real alarm that keeps coming back until the real thing is done.">
+<title>NeuroDo: the personal assistant anyone can afford</title>
+<meta name="description" content="NeuroDo remembers, plans ahead and reminds you at the right moment. A reminder app for neurodivergent adults 18 and over, with a sliding-scale price. Android first.">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NeuroDo">
+<meta property="og:url" content="https://neurodoapp.com/">
+<meta property="og:title" content="NeuroDo: the personal assistant anyone can afford">
+<meta property="og:description" content="Designed for brains with better things to think about than to-do lists. NeuroDo remembers, plans ahead and reminds. You do the rest.">
+<meta property="og:image" content="https://neurodoapp.com/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A woman smiles as she paints a pastel canvas in her apartment.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/lexend-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/lexend-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script src="/assets/js/main.js" defer></script>
 </head>
 <body>
-<main>
-  <header><a href="/"><img src="/bow.svg" alt="" class="bow-small">NeuroDo App</a></header>
-  <div class="rainbow"></div>
+<!-- ICON SPRITE: generated once from the app's NdIcons.kt and Phosphor Icons Regular. See the comment inside. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+<!-- Icons: Phosphor Icons, Regular weight (MIT, /assets/licenses/phosphor-icons-MIT.txt). From the app (NdIcons.kt): bell, arrows-clockwise, pill, map-pin, paw-print, user-circle, door, moon, microphone, plus, radio-button, fork-knife, x, list-boxes, plan-boxes, bow. Not in the app, taken from Phosphor Regular: mountains, clock, person-simple-walk, car-profile, battery-charging, envelope-simple, chat-text, calendar-blank, check-circle, hand-tap, wifi-slash, pencil-simple-slash, prohibit, trash. -->
+<symbol id="i-bell" viewBox="0 0 256 256"><path fill="currentColor" d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></symbol>
+<symbol id="i-arrows-clockwise" viewBox="0 0 256 256"><path fill="currentColor" d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></symbol>
+<symbol id="i-pill" viewBox="0 0 256 256"><path fill="currentColor" d="M216.42,39.6a53.26,53.26,0,0,0-75.32,0L39.6,141.09a53.26,53.26,0,0,0,75.32,75.31h0L216.43,114.91A53.31,53.31,0,0,0,216.42,39.6ZM103.61,205.09h0a37.26,37.26,0,0,1-52.7-52.69L96,107.31,148.7,160ZM205.11,103.6,160,148.69,107.32,96l45.1-45.09a37.26,37.26,0,0,1,52.69,52.69ZM189.68,82.34a8,8,0,0,1,0,11.32l-24,24a8,8,0,1,1-11.31-11.32l24-24A8,8,0,0,1,189.68,82.34Z"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 256 256"><path fill="currentColor" d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+<symbol id="i-paw-print" viewBox="0 0 256 256"><path fill="currentColor" d="M212,80a28,28,0,1,0,28,28A28,28,0,0,0,212,80Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,212,120ZM72,108a28,28,0,1,0-28,28A28,28,0,0,0,72,108ZM44,120a12,12,0,1,1,12-12A12,12,0,0,1,44,120ZM92,88A28,28,0,1,0,64,60,28,28,0,0,0,92,88Zm0-40A12,12,0,1,1,80,60,12,12,0,0,1,92,48Zm72,40a28,28,0,1,0-28-28A28,28,0,0,0,164,88Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,48Zm23.12,100.86a35.3,35.3,0,0,1-16.87-21.14,44,44,0,0,0-84.5,0A35.25,35.25,0,0,1,69,148.82,40,40,0,0,0,88,224a39.48,39.48,0,0,0,15.52-3.13,64.09,64.09,0,0,1,48.87,0,40,40,0,0,0,34.73-72ZM168,208a24,24,0,0,1-9.45-1.93,80.14,80.14,0,0,0-61.19,0,24,24,0,0,1-20.71-43.26,51.22,51.22,0,0,0,24.46-30.67,28,28,0,0,1,53.78,0,51.27,51.27,0,0,0,24.53,30.71A24,24,0,0,1,168,208Z"/></symbol>
+<symbol id="i-user-circle" viewBox="0 0 256 256"><path fill="currentColor" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></symbol>
+<symbol id="i-door" viewBox="0 0 256 256"><path fill="currentColor" d="M232,216H208V40a16,16,0,0,0-16-16H64A16,16,0,0,0,48,40V216H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16ZM64,40H192V216H64Zm104,92a12,12,0,1,1-12-12A12,12,0,0,1,168,132Z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 256 256"><path fill="currentColor" d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+<symbol id="i-microphone" viewBox="0 0 256 256"><path fill="currentColor" d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 256 256"><path fill="currentColor" d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="i-radio-button" viewBox="0 0 256 256"><path fill="currentColor" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm0-144a56,56,0,1,0,56,56A56.06,56.06,0,0,0,128,72Zm0,96a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></symbol>
+<symbol id="i-fork-knife" viewBox="0 0 256 256"><path fill="currentColor" d="M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 256 256"><path fill="currentColor" d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="i-plan-boxes" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M94,20H162A10,10,0,0,1,172,30V58A10,10,0,0,1,162,68H94A10,10,0,0,1,84,58V30A10,10,0,0,1,94,20ZM94,104H162A10,10,0,0,1,172,114V142A10,10,0,0,1,162,152H94A10,10,0,0,1,84,142V114A10,10,0,0,1,94,104ZM94,188H162A10,10,0,0,1,172,198V226A10,10,0,0,1,162,236H94A10,10,0,0,1,84,226V198A10,10,0,0,1,94,188ZM128,68V104M128,152V188"/></symbol>
+<symbol id="i-list-boxes" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M36,44H68V76H36Z M36,112H68V144H36Z M36,180H68V212H36Z M100,60H224 M100,128H224 M100,196H224"/></symbol>
+<symbol id="i-bow" viewBox="0 0 200 200"><g transform="translate(0 -4)" fill="none" stroke="currentColor"><path stroke-width="10" stroke-linecap="round" d="M93 88 C 86 120 76 146 62 170 M107 88 C 114 120 124 146 138 170"/><path stroke-width="20" stroke-linejoin="round" d="M100 80 C 124 34 186 36 186 80 C 186 124 124 126 100 80 C 76 34 14 36 14 80 C 14 124 76 126 100 80 Z"/></g></symbol>
+<symbol id="i-mountains" viewBox="0 0 256 256"><path fill="currentColor" d="M164,80a28,28,0,1,0-28-28A28,28,0,0,0,164,80Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,40Zm90.88,155.92-54.56-92.08A15.87,15.87,0,0,0,186.55,96h0a15.85,15.85,0,0,0-13.76,7.84L146.63,148l-44.84-76.1a16,16,0,0,0-27.58,0L1.11,195.94A8,8,0,0,0,8,208H248a8,8,0,0,0,6.88-12.08ZM88,80l23.57,40H64.43ZM22,192l33-56h66l18.74,31.8,0,0L154,192Zm150.57,0-16.66-28.28L186.55,112,234,192Z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 256 256"><path fill="currentColor" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
+<symbol id="i-person-simple-walk" viewBox="0 0 256 256"><path fill="currentColor" d="M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm64,112a8,8,0,0,1-8,8c-35.31,0-52.95-17.81-67.12-32.12-2.74-2.77-5.36-5.4-8-7.84l-13.43,30.88,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92,1.2-34.7,8.58a163.88,163.88,0,0,0-30.57,21.77,8,8,0,0,1-10.95-11.66c2.5-2.35,61.69-57.23,98.72-25.08,3.83,3.32,7.48,7,11,10.57C166.19,122.7,179.36,136,208,136A8,8,0,0,1,216,144Z"/></symbol>
+<symbol id="i-car-profile" viewBox="0 0 256 256"><path fill="currentColor" d="M240,112H211.31L168,68.69A15.86,15.86,0,0,0,156.69,64H44.28A16,16,0,0,0,31,71.12L1.34,115.56A8.07,8.07,0,0,0,0,120v48a16,16,0,0,0,16,16H33a32,32,0,0,0,62,0h66a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V128A16,16,0,0,0,240,112ZM44.28,80H156.69l32,32H23ZM64,192a16,16,0,1,1,16-16A16,16,0,0,1,64,192Zm128,0a16,16,0,1,1,16-16A16,16,0,0,1,192,192Zm48-24H223a32,32,0,0,0-62,0H95a32,32,0,0,0-62,0H16V128H240Z"/></symbol>
+<symbol id="i-battery-charging" viewBox="0 0 256 256"><path fill="currentColor" d="M200,56H32A24,24,0,0,0,8,80v96a24,24,0,0,0,24,24H200a24,24,0,0,0,24-24V80A24,24,0,0,0,200,56Zm8,120a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H200a8,8,0,0,1,8,8Zm48-80v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM138.81,123.79a8,8,0,0,1,.35,7.79l-16,32a8,8,0,0,1-14.32-7.16L119.06,136H100a8,8,0,0,1-7.16-11.58l16-32a8,8,0,1,1,14.32,7.16L112.94,120H132A8,8,0,0,1,138.81,123.79Z"/></symbol>
+<symbol id="i-envelope-simple" viewBox="0 0 256 256"><path fill="currentColor" d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+<symbol id="i-chat-text" viewBox="0 0 256 256"><path fill="currentColor" d="M216,48H40A16,16,0,0,0,24,64V224a15.85,15.85,0,0,0,9.24,14.5A16.13,16.13,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78l.09-.07L83,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM40,224h0ZM216,192H80a8,8,0,0,0-5.23,1.95L40,224V64H216ZM88,112a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,112Zm0,32a8,8,0,0,1,8-8h64a8,8,0,1,1,0,16H96A8,8,0,0,1,88,144Z"/></symbol>
+<symbol id="i-calendar-blank" viewBox="0 0 256 256"><path fill="currentColor" d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 256 256"><path fill="currentColor" d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+<symbol id="i-hand-tap" viewBox="0 0 256 256"><path fill="currentColor" d="M56,76a60,60,0,0,1,120,0,8,8,0,0,1-16,0,44,44,0,0,0-88,0,8,8,0,1,1-16,0Zm140,44a27.9,27.9,0,0,0-13.36,3.39A28,28,0,0,0,144,106.7V76a28,28,0,0,0-56,0v80l-3.82-6.13a28,28,0,0,0-48.41,28.17l29.32,50A8,8,0,1,0,78.89,220L49.6,170a12,12,0,1,1,20.78-12l.14.23,18.68,30A8,8,0,0,0,104,184V76a12,12,0,0,1,24,0v68a8,8,0,1,0,16,0V132a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0v36c0,21.61-7.1,36.3-7.16,36.42a8,8,0,0,0,3.58,10.73A7.9,7.9,0,0,0,208,232a8,8,0,0,0,7.16-4.42c.37-.73,8.85-18,8.85-43.58V148A28,28,0,0,0,196,120Z"/></symbol>
+<symbol id="i-wifi-slash" viewBox="0 0 256 256"><path fill="currentColor" d="M213.92,210.62a8,8,0,1,1-11.84,10.76l-52-57.15a60,60,0,0,0-57.41,7.24,8,8,0,1,1-9.42-12.93A75.43,75.43,0,0,1,128,144c1.28,0,2.55,0,3.82.1L104.9,114.49A108,108,0,0,0,61,135.31,8,8,0,0,1,49.73,134,8,8,0,0,1,51,122.77a124.27,124.27,0,0,1,41.71-21.66L69.37,75.4a155.43,155.43,0,0,0-40.29,24A8,8,0,0,1,18.92,87,171.87,171.87,0,0,1,58,62.86L42.08,45.38A8,8,0,1,1,53.92,34.62ZM128,192a12,12,0,1,0,12,12A12,12,0,0,0,128,192ZM237.08,87A172.3,172.3,0,0,0,106,49.4a8,8,0,1,0,2,15.87A158.33,158.33,0,0,1,128,64a156.25,156.25,0,0,1,98.92,35.37A8,8,0,0,0,237.08,87ZM195,135.31a8,8,0,0,0,11.24-1.3,8,8,0,0,0-1.3-11.24,124.25,124.25,0,0,0-51.73-24.2A8,8,0,1,0,150,114.24,108.12,108.12,0,0,1,195,135.31Z"/></symbol>
+<symbol id="i-pencil-simple-slash" viewBox="0 0 256 256"><path fill="currentColor" d="M53.92,34.62A8,8,0,1,0,42.08,45.38l48.2,53L36.68,152A15.89,15.89,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31l50.4-50.39,47.69,52.46a8,8,0,1,0,11.84-10.76ZM92.69,208H48V163.31l53.06-53,42.56,46.81ZM227.32,73.37,182.63,28.69a16,16,0,0,0-22.63,0L118.33,70.36a8,8,0,0,0,11.32,11.31L136,75.31,180.69,120l-9,9A8,8,0,0,0,183,140.34L227.32,96A16,16,0,0,0,227.32,73.37ZM192,108.69,147.32,64l24-24L216,84.69Z"/></symbol>
+<symbol id="i-prohibit" viewBox="0 0 256 256"><path fill="currentColor" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.56,87.56,0,0,1-20.41,56.28L71.72,60.4A88,88,0,0,1,216,128ZM40,128A87.56,87.56,0,0,1,60.41,71.72L184.28,195.6A88,88,0,0,1,40,128Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 256 256"><path fill="currentColor" d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol>
+</svg>
 
-  <section class="hero">
-    <img src="/bow.svg" alt="The NeuroDo bow" class="bow-big">
-    <h1>A life assistant for neurodivergent adults</h1>
-    <p class="lead">NeuroDo covers home life, not work. Its core is a real alarm that keeps coming back until the real thing is done.</p>
-    <p class="soft">For Android first. NeuroDo isn't in the app stores yet. Everything is free during testing.</p>
-  </section>
+<a class="skip" href="#main">Skip to main content</a>
 
-  <section class="message">
-    <p class="big">Stop shaming yourself for having a different brain.</p>
-    <p class="quote">"We are not extra. They are not enough."</p>
-    <p>There is nothing wrong with us. We just don't have the brains that keep track of these things, so the app does that.</p>
-  </section>
+<header class="topbar" data-topbar>
+  <div class="wrap topbar-in">
+    <a class="logo" href="/">
+      <!-- LOGO (brief B2): the long logo with the rainbow name and a thin dark outline, approved by Keslie Nov 26.
+           Made from NeuroDo-brand-kit-bo/name-with-logo/NeuroDo_long_rainbow_dark_outline.png (cropped, 96px tall for sharp 2x). -->
+      <img src="/assets/logo/neurodo-long-outlined.png" width="546" height="96" alt="NeuroDo">
+    </a>
+    <a class="btn btn-small" href="#become-a-tester" data-signup>Become a tester</a>
+  </div>
+</header>
 
-  <h2>For home life</h2>
-  <ul class="chips">
-    <li>Medicines</li><li>Pets</li><li>Appointments</li><li>Walks</li><li>Meals</li><li>Chores</li><li>School</li>
-    <li>Phone calls</li><li>Texts</li><li>Leaving the house</li><li>The things you need to bring</li>
-  </ul>
-  <p>For ADHD, autism, AuDHD, and anyone whose brain doesn't keep track of these things. NeuroDo never asks for a diagnosis. Nobody has to prove or name anything.</p>
+<main id="main" tabindex="-1">
 
-  <h2>How it works</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Real alarms</h3>
-      <p>Each reminder rings with its own sound or spoken words, not a silent notification. It keeps coming back until the real thing is done.</p>
+<!-- 1. Top -->
+<section class="hero" aria-labelledby="h-top">
+  <div class="wrap hero-grid">
+    <div class="hero-media">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/one-640.webp 640w, /assets/img/one-1024.webp 1024w, /assets/img/one-1600.webp 1600w, /assets/img/one-2400.webp 2400w" sizes="(min-width: 1240px) 640px, (min-width: 900px) 54vw, calc(100vw - 32px)">
+        <img class="photo" src="/assets/img/one-1024.jpg" srcset="/assets/img/one-640.jpg 640w, /assets/img/one-1024.jpg 1024w, /assets/img/one-1600.jpg 1600w, /assets/img/one-2400.jpg 2400w" sizes="(min-width: 1240px) 640px, (min-width: 900px) 54vw, calc(100vw - 32px)" width="2400" height="1340" alt="A woman smiles as she paints a pastel canvas at an easel in her apartment, with a teal wall and plants by the window." fetchpriority="high">
+      </picture>
     </div>
-    <div class="card">
-      <h3>With you at every step</h3>
-      <p>NeuroDo doesn't only break things into steps. It reminds you at every step, so you stay on track while you do the thing.</p>
-    </div>
-    <div class="card">
-      <h3>Urgent without blame</h3>
-      <p>Something you're ignoring shows as urgent, and NeuroDo pushes as loudly as it needs to. The words stay kind, and there's no pile of old misses.</p>
-    </div>
-    <div class="card">
-      <h3>Tap or talk</h3>
-      <p>Every choice works by tap and by voice. Set the exact minute, or just say it out loud.</p>
-    </div>
-    <div class="card">
-      <h3>You choose</h3>
-      <p>Everything is editable. Extra help, such as tools for hard tasks, shows only if you pick it. NeuroDo never pushes.</p>
-    </div>
-    <div class="card">
-      <h3>Reads your calendar, never changes it</h3>
-      <p>NeuroDo is a reminder app, not a calendar app. It can offer your events as reminders or plans, and it never writes to your calendar.</p>
+    <div class="hero-copy">
+      <h1 id="h-top">The personal assistant <span class="ribbon">anyone can afford.</span></h1>
+      <p class="lede">Designed for brains with better things to think about than to-do lists.</p>
+      <p class="hero-cta"><a class="btn" href="#become-a-tester" data-signup>Become a tester</a></p>
+      <p class="quiet">For adults 18 and over. <span data-config="platforms">Android first, iPhone planned.</span></p>
     </div>
   </div>
+</section>
 
-  <h2>Price</h2>
-  <div class="grid two">
-    <div class="card">
-      <h3>Free, for everyone, always</h3>
-      <ul>
-        <li>Every kind of reminder, with real alarms</li>
-        <li>2 starters, 1 plan and 1 routine</li>
-        <li>Answering out loud and reading out loud while moving</li>
-        <li>"Ask someone for help" texts</li>
-        <li>Places from Google Maps, an address, or where you are right now</li>
-        <li>The crisis tools</li>
-      </ul>
+<!-- 2. Sound familiar? -->
+<section class="sec" aria-labelledby="h-familiar">
+  <div class="wrap split media-left">
+    <div class="media ground ground-yellow">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/two-640.webp 640w, /assets/img/two-1024.webp 1024w, /assets/img/two-1600.webp 1600w" sizes="(min-width: 1240px) 560px, (min-width: 900px) 46vw, calc(100vw - 32px)">
+        <img class="photo" style="--pos: 45% 70%" src="/assets/img/two-1024.jpg" srcset="/assets/img/two-640.jpg 640w, /assets/img/two-1024.jpg 1024w, /assets/img/two-1600.jpg 1600w" sizes="(min-width: 1240px) 560px, (min-width: 900px) 46vw, calc(100vw - 32px)" width="1600" height="1195" loading="lazy" alt="Mail, keys, a bag and a mug piled on a wooden entry table by the front door, in a hallway with sage green walls.">
+      </picture>
     </div>
-    <div class="card">
-      <h3>Paid: you choose $5 to $20 a month</h3>
-      <ul>
-        <li>No limits on starters, plans and routines</li>
-        <li>Texting someone when you leave</li>
-        <li>Searching for a place by name</li>
-        <li>Calendars</li>
-        <li>Coaching lessons</li>
-      </ul>
-      <p class="soft">A sliding scale with no tiers. No surprise charges.</p>
+    <div class="copy">
+      <h2 id="h-familiar">Sound familiar?</h2>
+      <p>Time blindness. The task that feels impossible to start. The doom pile by the door. Getting where you're going and realizing you forgot the one thing you came for. The ADHD tax you pay every time something slips.</p>
+      <p>You've tried the planners. You've stacked up alarms, sticky notes and apps. And things still slip.</p>
+      <p class="strong">Nothing is wrong with you. The world just wasn't built for your brain. NeuroDo helps you thrive in it anyway.</p>
     </div>
   </div>
+</section>
 
-  <h2>Good to know</h2>
-  <p>NeuroDo is for adults 18 and over. It gives tools, not therapy, and reminders, never medical advice. Almost everything stays on your phone, and NeuroDo never sells your information or shows ads. See the <a href="/privacy/">privacy policy</a>.</p>
+<!-- 3. One place for everything you're holding in your head -->
+<section class="sec" aria-labelledby="h-oneplace">
+  <div class="wrap split oneplace">
+    <div class="copy">
+      <h2 id="h-oneplace">One place for everything you're holding in your head</h2>
+      <p>Appointments. Meds. The dog's vet visit. What to pack for tomorrow. What to pick up when you get to the store. The hard thing you keep putting off.</p>
+      <p>Reminders, routines, lists, sequences, medicines, places, people and pets, leaving the house, hard days and hard tasks. NeuroDo keeps track of it all and reminds you at the right moment, so you can stop carrying the mental load.</p>
+    </div>
+    <div class="media hub-wrap">
+      <!-- The "One place" picture. The lines are drawn by main.js from where each item really sits, at every width. -->
+      <div class="hub" data-hub>
+        <svg class="hub-lines" data-hub-lines aria-hidden="true" focusable="false"></svg>
+        <div class="hub-grid" role="list" aria-label="What NeuroDo keeps track of">
+          <div class="hub-bow" aria-hidden="true"><img src="/assets/logo/neurodo-bow-black-outline.svg" width="200" height="152" alt=""></div>
+          <div class="hub-item l" role="listitem" style="--ra:1;--rb:1;--arc:2"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span>Reminders</span></div>
+          <div class="hub-item l" role="listitem" style="--ra:2;--rb:2;--arc:1"><svg class="ic" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg><span>Routines</span></div>
+          <div class="hub-item l" role="listitem" style="--ra:3;--rb:3;--arc:0"><svg class="ic" aria-hidden="true"><use href="#i-list-boxes"/></svg><span>Lists</span></div>
+          <div class="hub-item l" role="listitem" style="--ra:4;--rb:4;--arc:1"><svg class="ic" aria-hidden="true"><use href="#i-plan-boxes"/></svg><span>Sequences</span></div>
+          <div class="hub-item l" role="listitem" style="--ra:5;--rb:5;--arc:2"><svg class="ic" aria-hidden="true"><use href="#i-pill"/></svg><span>Medicines</span></div>
+          <div class="hub-item r" role="listitem" style="--ra:1;--rb:6;--arc:2"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><span>Places</span></div>
+          <div class="hub-item r" role="listitem" style="--ra:2;--rb:7;--arc:1"><svg class="ic" aria-hidden="true"><use href="#i-paw-print"/></svg><span>People and pets</span></div>
+          <div class="hub-item r" role="listitem" style="--ra:3;--rb:8;--arc:0"><svg class="ic" aria-hidden="true"><use href="#i-door"/></svg><span>Leaving the house</span></div>
+          <div class="hub-item r" role="listitem" style="--ra:4;--rb:9;--arc:1"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Hard days</span></div>
+          <div class="hub-item r" role="listitem" style="--ra:5;--rb:10;--arc:2"><svg class="ic" aria-hidden="true"><use href="#i-mountains"/></svg><span>Hard tasks</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <p class="soft">NeuroDo is made by Heretically Empowered, Inc., a Delaware benefit corporation. Questions: <a href="mailto:admin@neurodoapp.com">admin@neurodoapp.com</a></p>
+<!-- 4. It works the way your brain works -->
+<section class="sec soft" aria-labelledby="h-brain">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="h-brain">It works the way your brain works</h2>
+      <p class="lede">Because a neurodivergent brain built it.</p>
+      <p>Your brain doesn't run on a clock. It runs on "when I get there," "when I'm off this call," "when I'm in the car." So does NeuroDo. A reminder, a whole sequence, or Do not disturb can start when:</p>
+    </div>
+    <ol class="cards" role="list">
+      <li class="card edge"><span class="num">1</span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><p><strong class="card-title">It's a certain time,</strong> <span class="card-line">or time for a routine.</span></p></li>
+      <li class="card edge"><span class="num">2</span><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><p><strong class="card-title">You arrive at a place,</strong> <span class="card-line">or leave one.</span></p></li>
+      <li class="card edge"><span class="num">3</span><svg class="ic" aria-hidden="true"><use href="#i-person-simple-walk"/></svg><p><strong class="card-title">You start or stop moving:</strong> <span class="card-line">driving or riding, biking, walking or running.</span></p></li>
+      <li class="card edge"><span class="num">4</span><svg class="ic" aria-hidden="true"><use href="#i-car-profile"/></svg><p><strong class="card-title">Your phone connects to your car,</strong> <span class="card-line">or disconnects.</span></p></li>
+      <li class="card edge"><span class="num">5</span><svg class="ic" aria-hidden="true"><use href="#i-battery-charging"/></svg><p><strong class="card-title">Your phone starts or stops charging,</strong> <span class="card-line">or your battery gets low.</span></p></li>
+      <li class="card edge"><span class="num">6</span><svg class="ic" aria-hidden="true"><use href="#i-envelope-simple"/></svg><p><strong class="card-title">Someone you choose emails you (in Gmail).</strong> <span class="card-line">NeuroDo rings right away: "Email from Sam. Check it now." No more digging through your inbox to find the one that matters.</span></p></li>
+      <li class="card edge"><span class="num">7</span><svg class="ic" aria-hidden="true"><use href="#i-chat-text"/></svg><p><strong class="card-title">Someone you choose texts you</strong> <span class="card-line">the words you agreed on, like "I'm ready to be picked up."</span></p></li>
+      <li class="card edge"><span class="num">8</span><svg class="ic" aria-hidden="true"><use href="#i-calendar-blank"/></svg><p><strong class="card-title">Something on your calendar starts or ends,</strong> <span class="card-line">or a set time before or after.</span></p></li>
+      <li class="card edge"><span class="num">9</span><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><p><strong class="card-title">Another reminder is done,</strong> <span class="card-line">skipped or put off.</span></p></li>
+      <li class="card edge"><span class="num">10</span><svg class="ic" aria-hidden="true"><use href="#i-hand-tap"/></svg><p><strong class="card-title">You tap a button on your home screen.</strong> <span class="card-line">Tap "Just ate," and "Take medicine" rings 30 minutes later.</span></p></li>
+    </ol>
+    <div class="outro">
+      <p>And when you open a text or email from someone you choose, NeuroDo asks: "Need a reminder for it?"</p>
+      <p>NeuroDo acts only on texts and emails from people you chose, and it never reads what an email says. Calendars are your choice: NeuroDo reads the ones you connect, and never changes them.</p>
+    </div>
+  </div>
+</section>
 
-  <nav class="foot">
-    <a href="/privacy/">Privacy policy</a>
-    <a href="/terms/">Terms</a>
-    <a href="/delete-account/">Delete your account</a>
-    <a href="mailto:admin@neurodoapp.com">admin@neurodoapp.com</a>
-  </nav>
+<!-- 5. Jumpstart your executive function -->
+<section class="sec" aria-labelledby="h-jump">
+  <div class="wrap split media-left">
+    <div class="media">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/three-640.webp 640w, /assets/img/three-1024.webp 1024w, /assets/img/three-1600.webp 1600w" sizes="(min-width: 1240px) 560px, (min-width: 900px) 46vw, calc(100vw - 32px)">
+        <img class="photo" style="--pos: 58% 28%" src="/assets/img/three-1024.jpg" srcset="/assets/img/three-640.jpg 640w, /assets/img/three-1024.jpg 1024w, /assets/img/three-1600.jpg 1600w" sizes="(min-width: 1240px) 560px, (min-width: 900px) 46vw, calc(100vw - 32px)" width="1600" height="1195" loading="lazy" alt="A woman sits in a reading chair with her eyes closed and one hand on her chest, in a room with terracotta walls, books and a large plant.">
+      </picture>
+    </div>
+    <div class="copy">
+      <h2 id="h-jump">Jumpstart your executive function</h2>
+      <p>Some tasks feel like pushing a boulder up a hill that never ends. You know it matters, and you still can't make yourself start.</p>
+      <p>Mark it "This one's hard for me," and NeuroDo helps you get going.</p>
+      <p>Research shows stress can make the brain's thinking tools harder to use, which is why, when you need support, NeuroDo starts with a short tool to settle your body. Then a tool to help you see the task in a new way. Then, if you want, one small step at a time.</p>
+      <p>There's a set of tools to choose from. You find the ones that work for you, and tell NeuroDo to stop offering the ones that don't. You decide at every step.</p>
+      <p class="strong">Tools, not therapy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. See it in action -->
+<section class="sec action" aria-labelledby="h-action">
+  <div class="wrap">
+    <h2 id="h-action">See it in action</h2>
+    <div class="tabs" role="tablist" aria-labelledby="h-action" data-tabs>
+      <button class="tab" role="tab" id="tab-theater" aria-controls="panel-theater" aria-selected="true">At the theater</button>
+      <button class="tab" role="tab" id="tab-call" aria-controls="panel-call" aria-selected="false" tabindex="-1">When a call ends</button>
+      <button class="tab" role="tab" id="tab-store" aria-controls="panel-store" aria-selected="false" tabindex="-1">At the store</button>
+    </div>
+
+    <!-- At the theater -->
+    <div class="panel" role="tabpanel" id="panel-theater" aria-labelledby="tab-theater">
+      <ol class="steps" role="list" tabindex="0" aria-label="At the theater, step by step. Scrolls sideways.">
+        <li class="step">
+          <div class="phone" role="img" aria-label="NeuroDo's Today screen. A card says: Do not disturb is on. Nothing rings until it's off. Under it, an End quiet now button. Coming up: Text the babysitter at 8:30 PM and Take evening medicine at 9:00 PM.">
+            <div class="screen" aria-hidden="true">
+              <div class="a-status"><span>7:32</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <div class="a-top"><div class="a-date">Thursday, November 26</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
+              <div class="a-body">
+                <div class="a-card"><p class="a-text">Do not disturb is on. Nothing rings until it's off.</p><span class="a-btn plain">End quiet now</span></div>
+                <div class="a-label">Coming up</div>
+                <div class="a-rows">
+                  <div class="a-row"><div class="a-grow"><div class="a-name">Text the babysitter</div></div><div class="a-when"><b>8:30 PM</b><span>in 58 min</span></div><span class="a-arrow">›</span></div>
+                  <div class="a-row"><div class="a-grow"><div class="a-name">Take evening medicine</div></div><div class="a-when"><b>9:00 PM</b><span>in 1 hr 28 min</span></div><span class="a-arrow">›</span></div>
+                </div>
+              </div>
+              <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
+              <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
+            </div>
+          </div>
+          <p class="step-words"><span class="step-n">1.</span> You arrive at the theater. NeuroDo turns on Do not disturb.</p>
+        </li>
+        <li class="step">
+          <div class="phone" role="img" aria-label="NeuroDo's Today screen during the show. Do not disturb is on. Under Needs you now: Text the babysitter, waiting until Do not disturb ends, with Done, On it and Put it off buttons. Take evening medicine waits the same way below it.">
+            <div class="screen" aria-hidden="true">
+              <div class="a-status"><span>9:04</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <div class="a-top"><div class="a-date">Thursday, November 26</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
+              <div class="a-body">
+                <div class="a-card"><p class="a-text">Do not disturb is on. Nothing rings until it's off.</p><span class="a-btn plain">End quiet now</span></div>
+                <div class="a-label">Needs you now</div>
+                <div class="a-card needs ring">
+                  <div class="a-ctitle">Text the babysitter</div>
+                  <div class="a-small">Waiting until Do not disturb ends</div>
+                  <div class="a-pair"><span class="a-btn main">Done</span><span class="a-btn second">On it</span></div>
+                  <span class="a-btn plain full">Put it off</span>
+                </div>
+                <div class="a-card needs ring a-gap12">
+                  <div class="a-ctitle">Take evening medicine</div>
+                  <div class="a-small">Waiting until Do not disturb ends</div>
+                  <div class="a-pair"><span class="a-btn main">Done</span><span class="a-btn second">On it</span></div>
+                  <span class="a-btn plain full">Put it off</span>
+                </div>
+              </div>
+              <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
+              <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
+            </div>
+          </div>
+          <p class="step-words"><span class="step-n">2.</span> During the show, reminders that come due wait.</p>
+        </li>
+        <li class="step">
+          <div class="phone" role="img" aria-label="NeuroDo's Today screen after the show. A card says: 2 reminders waited while Do not disturb was on, with the buttons Ring them one at a time and Put them in one checklist. Under Needs you now, Text the babysitter is ringing, and Take evening medicine is waiting for the one above.">
+            <div class="screen" aria-hidden="true">
+              <div class="a-status"><span>10:16</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <div class="a-top"><div class="a-date">Thursday, November 26</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
+              <div class="a-body">
+                <div class="a-card needs"><p class="a-text">2 reminders waited while Do not disturb was on.</p><span class="a-btn plain full">Ring them one at a time</span><span class="a-btn plain full a-gap8">Put them in one checklist</span></div>
+                <div class="a-label">Needs you now</div>
+                <div class="a-card needs ring">
+                  <div class="a-ctitle">Text the babysitter</div>
+                  <div class="a-small">Rang less than a minute ago</div>
+                  <div class="a-pair"><span class="a-btn main">Done</span><span class="a-btn second">On it</span></div>
+                  <span class="a-btn plain full">Put it off</span>
+                </div>
+                <div class="a-card needs ring a-gap12">
+                  <div class="a-ctitle">Take evening medicine</div>
+                  <div class="a-small">Waiting for the one above</div>
+                  <div class="a-pair"><span class="a-btn main">Done</span><span class="a-btn second">On it</span></div>
+                  <span class="a-btn plain full">Put it off</span>
+                </div>
+              </div>
+              <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
+              <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
+            </div>
+          </div>
+          <p class="step-words"><span class="step-n">3.</span> You leave. Do not disturb turns off, and the reminders that waited ring.</p>
+        </li>
+      </ol>
+    </div>
+
+    <!-- When a call ends -->
+    <div class="panel" role="tabpanel" id="panel-call" aria-labelledby="tab-call" hidden>
+      <ol class="steps" role="list" tabindex="0" aria-label="When a call ends, step by step. Scrolls sideways.">
+        <li class="step">
+          <div class="phone" role="img" aria-label="NeuroDo's Today screen at 2:00. A card says: Do not disturb is on. Nothing rings until it's off. Under it, an End quiet now button. Coming up: Walk Luna at 4:00 PM.">
+            <div class="screen" aria-hidden="true">
+              <div class="a-status"><span>2:00</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <div class="a-top"><div class="a-date">Thursday, November 26</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
+              <div class="a-body">
+                <div class="a-card"><p class="a-text">Do not disturb is on. Nothing rings until it's off.</p><span class="a-btn plain">End quiet now</span></div>
+                <div class="a-label">Coming up</div>
+                <div class="a-rows">
+                  <div class="a-row"><div class="a-grow"><div class="a-name">Walk Luna</div></div><div class="a-when"><b>4:00 PM</b><span>in 2 hr</span></div><span class="a-arrow">›</span></div>
+                </div>
+              </div>
+              <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
+              <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
+            </div>
+          </div>
+          <p class="step-words"><span class="step-n">1.</span> Your 2:00 call starts. Do not disturb comes on.</p>
+        </li>
+        <li class="step">
+          <div class="phone" role="img" aria-label="NeuroDo ringing: Text Alex, 2:45 PM. Under it: Text Alex: I'm off the call. I'll be ready for lunch in 15 minutes. Buttons: Open the text, and Put it off.">
+            <div class="screen" aria-hidden="true">
+              <div class="a-status"><span>2:45</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <div class="a-ring">
+                <div class="a-words">Text Alex</div>
+                <div class="a-time">2:45 PM</div>
+                <div class="a-stack a-gap24">
+                  <p class="a-text">Text Alex: I'm off the call. I'll be ready for lunch in 15 minutes.</p>
+                  <span class="a-btn main full">Open the text</span>
+                  <span class="a-btn plain full">Put it off</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="step-words"><span class="step-n">2.</span> The call ends. Do not disturb turns off, and NeuroDo reminds you to text your partner. Tap Open the text, and it's ready to go: "I'm off the call. I'll be ready for lunch in 15 minutes." You tap Send.</p>
+        </li>
+        <li class="step">
+          <div class="phone" role="img" aria-label="NeuroDo ringing: Lunch, an Eating reminder, 3:00 PM. Buttons: Done, On it, Put it off, and Someone else did it.">
+            <div class="screen" aria-hidden="true">
+              <div class="a-status"><span>3:00</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <div class="a-ring">
+                <div class="a-type"><svg><use href="#i-fork-knife"/></svg>Eating</div>
+                <div class="a-words">Lunch</div>
+                <div class="a-time">3:00 PM</div>
+                <div class="a-stack a-gap24">
+                  <span class="a-btn main full">Done</span>
+                  <span class="a-btn second full">On it</span>
+                  <span class="a-btn plain full">Put it off</span>
+                  <span class="a-btn plain full">Someone else did it</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="step-words"><span class="step-n">3.</span> 15 minutes after the call ends: "Lunch."</p>
+        </li>
+      </ol>
+    </div>
+
+    <!-- At the store -->
+    <div class="panel" role="tabpanel" id="panel-store" aria-labelledby="tab-store" hidden>
+      <ol class="steps" role="list" tabindex="0" aria-label="At the store, step by step. Scrolls sideways.">
+        <li class="step">
+          <div class="phone" role="img" aria-label="NeuroDo ringing on arrival: Get groceries, 5:12 PM, with a List: Groceries button, then Done, On it, Put it off, Skip today and Someone else did it.">
+            <div class="screen" aria-hidden="true">
+              <div class="a-status"><span>5:12</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <div class="a-ring">
+                <div class="a-type"><svg><use href="#i-radio-button"/></svg>Other</div>
+                <div class="a-words">Get groceries</div>
+                <div class="a-time">5:12 PM</div>
+                <div class="a-stack a-gap24">
+                  <span class="a-btn plain full">List: Groceries</span>
+                  <span class="a-btn main full">Done</span>
+                  <span class="a-btn second full">On it</span>
+                  <span class="a-btn plain full">Put it off</span>
+                  <span class="a-btn plain full">Skip today</span>
+                  <span class="a-btn plain full">Someone else did it</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="step-words"><span class="step-n">1.</span> You arrive at the store, and NeuroDo reminds you about your grocery list.</p>
+        </li>
+        <li class="step">
+          <div class="phone" role="img" aria-label="NeuroDo's Groceries list, a Things to buy list. Oat milk and rice are not checked yet. Bread, eggs, apples and coffee are checked off.">
+            <div class="screen" aria-hidden="true">
+              <div class="a-status"><span>5:20</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <div class="a-body a-pt20">
+                <div class="a-flabel">Name</div>
+                <div class="a-field">Groceries</div>
+                <div class="a-flabel">What is this list for?</div>
+                <div class="a-chips"><span class="a-chip on">Things to buy</span><span class="a-chip">Things to bring</span></div>
+                <div class="a-rows a-gap12">
+                  <div class="a-row a-item"><span class="a-check"></span><span class="a-name grow">oat milk</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
+                  <div class="a-row a-item"><span class="a-check"></span><span class="a-name grow">rice</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
+                  <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">bread</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
+                  <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">eggs</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
+                  <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">apples</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
+                  <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">coffee</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
+                </div>
+                <div class="a-additem a-gap10"><span class="a-field grow hint">Add an item</span><span class="a-btn plain">Add</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="step-words"><span class="step-n">2.</span> You check things off as you go.</p>
+        </li>
+        <li class="step">
+          <div class="phone" role="img" aria-label="NeuroDo ringing as you leave: Groceries. You left the store with 1 item not checked off: oat milk. What do you want to do? Six buttons: I got them, I just didn't check them off. Get it somewhere else. Get it next time I'm here. Ask someone to get it. Put it off. I don't need it.">
+            <div class="screen" aria-hidden="true">
+              <div class="a-status"><span>5:41</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <div class="a-ring">
+                <div class="a-type"><svg><use href="#i-radio-button"/></svg>Other</div>
+                <div class="a-words">Groceries</div>
+                <div class="a-time">5:41 PM</div>
+                <p class="a-text a-gap24">You left the store with 1 item not checked off: oat milk.</p>
+                <p class="a-text a-gap12">What do you want to do?</p>
+                <div class="a-stack tight a-gap10">
+                  <span class="a-btn plain full">I got them, I just didn't check them off</span>
+                  <span class="a-btn plain full">Get it somewhere else</span>
+                  <span class="a-btn plain full">Get it next time I'm here</span>
+                  <span class="a-btn plain full">Ask someone to get it</span>
+                  <span class="a-btn plain full">Put it off</span>
+                  <span class="a-btn plain full">I don't need it</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="step-words"><span class="step-n">3.</span> You leave with oat milk still on the list. NeuroDo asks what to do with it.</p>
+        </li>
+        <li class="step">
+          <div class="phone" role="img" aria-label="The phone's own messages app, open to a new text to Alex that reads: They didn't have oat milk. Can you pick it up? Ready to send.">
+            <div class="screen a-msgapp" aria-hidden="true">
+              <div class="a-status"><span>5:42</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+              <div class="m-head"><span class="m-back"></span><span class="m-avatar">A</span><span class="m-name">Alex</span></div>
+              <div class="m-thread"></div>
+              <div class="m-compose"><div class="m-field">They didn't have oat milk. Can you pick it up?</div><span class="m-send"></span></div>
+            </div>
+          </div>
+          <p class="step-words"><span class="step-n">4.</span> A text to your partner opens, ready to go: "They didn't have oat milk. Can you pick it up?" You tap Send.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Out the door, on time -->
+<section class="sec" aria-labelledby="h-door">
+  <div class="wrap split media-right">
+    <div class="media ground ground-pink">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/four-640.webp 640w, /assets/img/four-1024.webp 1024w, /assets/img/four-1600.webp 1600w" sizes="(min-width: 1240px) 560px, (min-width: 900px) 46vw, calc(100vw - 32px)">
+        <img class="photo" style="--pos: 66% 18%" src="/assets/img/four-1024.jpg" srcset="/assets/img/four-640.jpg 640w, /assets/img/four-1024.jpg 1024w, /assets/img/four-1600.jpg 1600w" sizes="(min-width: 1240px) 560px, (min-width: 900px) 46vw, calc(100vw - 32px)" width="1600" height="1195" loading="lazy" alt="A young woman with a backpack takes her keys off a hook by a butter yellow door, with a bike beside her.">
+      </picture>
+    </div>
+    <div class="copy">
+      <h2 id="h-door">Out the door, on time</h2>
+      <p>Time blindness makes leaving the house a math problem. When do you start getting ready? When do you have to leave? NeuroDo counts backward for you.</p>
+      <ul class="dots">
+        <li>Somewhere to be at 3:00? NeuroDo works backward through travel time, stops on the way, and your get-ready time, then tells you when to start getting ready and when to walk out the door. Until then, your time is yours.</li>
+        <li>Heading out with no plan? Tap "I'm getting ready to leave." NeuroDo sets your leave time and walks you through what to bring, out loud, one thing at a time: "Keys?" At your leave time, it names anything you didn't check off.</li>
+        <li>What you bring depends on how long you'll be gone. A quick trip, a day trip, an overnight: each has its own list and its own get-ready time.</li>
+        <li>A medicine due while you're out? NeuroDo adds it to your list: "Bring your allergy medicine. It's due at 2:00 PM."</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Hands full? Answer out loud. -->
+<section class="sec" aria-labelledby="h-voice">
+  <div class="wrap split media-left">
+    <div class="media duo">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/five-640.webp 640w, /assets/img/five-1024.webp 1024w, /assets/img/five-1600.webp 1600w" sizes="(min-width: 1240px) 330px, (min-width: 900px) 27vw, calc(100vw - 32px)">
+        <img class="photo" style="--pos: 52% 30%" src="/assets/img/five-1024.jpg" srcset="/assets/img/five-640.jpg 640w, /assets/img/five-1024.jpg 1024w, /assets/img/five-1600.jpg 1600w" sizes="(min-width: 1240px) 330px, (min-width: 900px) 27vw, calc(100vw - 32px)" width="1600" height="1195" loading="lazy" alt="A man carries a full laundry basket down a hallway with soft blue walls and family photos, talking as he walks.">
+      </picture>
+      <!-- Wide screens only (brief, section 8): left out on phones by style.css. -->
+      <div class="duo-phone">
+        <p class="bubble" aria-hidden="true">"Put it off 20 minutes."</p>
+        <div class="phone" role="img" aria-label="NeuroDo ringing: Feed Luna, a Pets reminder, 5:30 PM. It says: Listening. Say Done, On it, or Put it off. Buttons: Done, On it, Put it off, and Someone else did it. The person answers out loud: Put it off 20 minutes.">
+          <div class="screen" aria-hidden="true">
+            <div class="a-status"><span>5:30</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+            <div class="a-ring">
+              <div class="a-type"><svg><use href="#i-paw-print"/></svg>Pets</div>
+              <div class="a-words">Feed Luna</div>
+              <div class="a-time">5:30 PM</div>
+              <p class="a-listen">Listening. Say Done, On it, or Put it off.</p>
+              <div class="a-stack a-gap24">
+                <span class="a-btn main full">Done</span>
+                <span class="a-btn second full">On it</span>
+                <span class="a-btn plain full">Put it off</span>
+                <span class="a-btn plain full">Someone else did it</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="copy">
+      <h2 id="h-voice">Hands full? Answer out loud.</h2>
+      <p>Cooking, cleaning, driving: when a reminder speaks, just answer out loud. Say "done," "on it," or "put it off 20 minutes." No wake word, and your voice is understood on your phone and never leaves it.</p>
+      <p>You don't have to switch anything on. NeuroDo notices when you start driving, riding, biking or walking, and changes to the way you set it up for moving: read every reminder out loud, ask you first, or just play a sound. Eyes on the road, hands on the wheel, and you answer with your voice.</p>
+      <p>That's NeuroDo all over. It runs on its own, and almost everything in it can be set your way. There are a lot of choices, but setup only asks what it needs, and the rest can wait until the first time you use it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Built for hard days -->
+<section class="sec" aria-labelledby="h-hard">
+  <div class="wrap split media-right">
+    <div class="media">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/six-640.webp 640w, /assets/img/six-1024.webp 1024w, /assets/img/six-1600.webp 1600w" sizes="(min-width: 1240px) 560px, (min-width: 900px) 46vw, calc(100vw - 32px)">
+        <img class="photo" style="--pos: 66% 45%" src="/assets/img/six-1024.jpg" srcset="/assets/img/six-640.jpg 640w, /assets/img/six-1024.jpg 1024w, /assets/img/six-1600.jpg 1600w" sizes="(min-width: 1240px) 560px, (min-width: 900px) 46vw, calc(100vw - 32px)" width="1600" height="1195" loading="lazy" alt="A woman rests on a dusty pink couch under a knit blanket with a mug, by a rainy window with string lights.">
+      </picture>
+    </div>
+    <div class="copy">
+      <h2 id="h-hard">Built for hard days</h2>
+      <p>Some days you have less to give. Tap the Quiet button, pick the kind of day, and NeuroDo only rings what has to be done today, like medicine, food and pets. Everything else waits, and nothing that waited counts against you.</p>
+      <p>Sick day. Crash day. Migraine day, with a soft voice and a dim screen. Overload day, with soft sounds and fewer words. Low mood day, with gentler reminders that start with "When you're ready." Or make your own.</p>
+      <p>Need quiet for a class, a meeting, or sleep? Set quiet times to the minute. Reminders that come due wait, and ring when it ends.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. No shame. Ever. -->
+<section class="sec soft" aria-labelledby="h-shame">
+  <div class="wrap narrow-text">
+    <h2 id="h-shame">No shame. Ever.</h2>
+    <p class="lede">No "overdue." No red pile of misses. No streaks to break.</p>
+    <p>Every reminder is named by how long it can wait: "Has to be done today," "Can wait until tomorrow," or "Can wait longer than tomorrow." What has to happen today gets louder. What can wait stays calm.</p>
+    <p>Put things off as often as you need, hand them to someone, or have them wait until you're home. NeuroDo's buttons fit real life: Done. On it. Put it off. Skip today. Someone else did it. Send it to Sam (your backup person for that task).</p>
+  </div>
+</section>
+
+<!-- 11. Medicines, your way -->
+<section class="sec" aria-labelledby="h-meds">
+  <div class="wrap split meds">
+    <div class="copy">
+      <h2 id="h-meds">Medicines, your way</h2>
+      <p>You name each one, and you set every time and every wait. NeuroDo reminds. It never gives medical advice.</p>
+      <ul class="dots">
+        <li>Every day at an exact time, around the same time, or any time that day.</li>
+        <li>As needed: tap "I took a dose," in the app or on your home screen. Enter the directions: how much, how often, and the most in 24 hours. NeuroDo counts what you took and when, so you don't have to do the math, and lets you know when it's safe to take more if you need it, by the directions you entered.</li>
+        <li>Taken together: one tap logs both.</li>
+      </ul>
+    </div>
+    <div class="media phone-media">
+      <div class="phone tall" role="img" aria-label="NeuroDo's Today screen with Manual starters open. A Medicines card lists Allergy medicine: Last dose 3 hours ago. 1 of 2 pills in the last 24 hours. Next dose time you set: 10:00 PM. Migraine medicine: No dose yet. Pain reliever: Last dose 5 hours ago. Then the group Headache, with Migraine medicine and Pain reliever. Each has an I took a dose button.">
+        <div class="screen" aria-hidden="true">
+          <div class="a-status"><span>1:04</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+          <div class="a-top"><div class="a-date">Thursday, November 26</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
+          <div class="a-body">
+            <div class="a-rows a-gap16"><div class="a-row"><div class="a-grow"><div class="a-name">Manual starters</div></div><span class="a-arrow down">›</span></div></div>
+            <div class="a-card a-meds a-gap8">
+              <div class="a-medhead"><span class="a-ctitle sm">Medicines</span><span class="a-tri">▲</span></div>
+              <div class="a-med"><div class="a-name">Allergy medicine</div><div class="a-small sm">Last dose 3 hours ago. 1 of 2 pills in the last 24 hours. Next dose time you set: 10:00 PM.</div><span class="a-btn plain full">I took a dose</span></div>
+              <div class="a-med"><div class="a-name">Migraine medicine</div><div class="a-small sm">No dose yet.</div><span class="a-btn plain full">I took a dose</span></div>
+              <div class="a-med"><div class="a-name">Pain reliever</div><div class="a-small sm">Last dose 5 hours ago.</div><span class="a-btn plain full">I took a dose</span></div>
+              <div class="a-med"><div class="a-name">Headache</div><div class="a-small sm">Migraine medicine and Pain reliever</div><span class="a-btn plain full">I took a dose</span></div>
+            </div>
+          </div>
+          <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
+          <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 and 13: two small cards, side by side on wide screens -->
+<div class="sec pair-sec">
+  <div class="wrap pair">
+    <section class="card edge small-card" aria-labelledby="h-comm">
+      <h2 id="h-comm">Communication that suits you</h2>
+      <p>Have your reminder read out loud in the voice you pick, or choose a sound, vibration only, or a sound that starts quiet and gets louder.</p>
+      <!-- COMING SOON: remove this paragraph (or the tag) when celebrations ship. -->
+      <p><span class="soon">Coming soon:</span> celebrations when you get things done, in the style you pick: Chill buddy, Coach, Cheerleader, or Cheerleader with a potty mouth.</p>
+    </section>
+    <section class="card edge small-card" aria-labelledby="h-body">
+      <h2 id="h-body">Built for every body</h2>
+      <p>Three text sizes, and four looks, including one with big, bold text. Bigger buttons for limited use of hands or arms. A button for every swipe. Works with screen readers. And NeuroDo never asks for a diagnosis. Nobody has to prove or name anything.</p>
+    </section>
+  </div>
+</div>
+
+<!-- 14. Have someone who helps? -->
+<section class="sec" aria-labelledby="h-helps">
+  <div class="wrap narrow-text">
+    <h2 id="h-helps">Have someone who helps?</h2>
+    <p>A partner, a friend, a roommate? NeuroDo can bring them in when you want.</p>
+    <ul class="dots">
+      <li><strong>Someone with me:</strong> NeuroDo opens a text asking them to be with you while you do a hard thing.</li>
+      <li><strong>Hand it off:</strong> pick a backup person for a task. One tap texts it to them, and when they text back DONE, NeuroDo closes the reminder and tells you.</li>
+    </ul>
+    <!-- COMING SOON: the family plan. -->
+    <p><span class="soon">Family plan coming soon:</span> a reminder you make for someone in your family shows up as a reminder on their phone, and you can see whether a chore got done.</p>
+  </div>
+</section>
+
+<!-- 15. Why I built NeuroDo -->
+<section class="sec" aria-labelledby="h-why">
+  <div class="wrap split media-left founder">
+    <div class="media ground ground-green">
+      <!-- Keslie's photo: 600x750 (4:5), cropped from GeneClue App/Headshots/looking up.png. Only 600px wide, so it is never shown wider than 440px. -->
+      <picture>
+        <source type="image/webp" srcset="/assets/img/keslie-600.webp 600w">
+        <img class="photo portrait" src="/assets/img/keslie-600.jpg" width="600" height="750" loading="lazy" alt="Keslie Mack, NeuroDo's founder, laughing and looking up, in an orange polka-dot jacket in front of a bamboo wall.">
+      </picture>
+    </div>
+    <div class="copy">
+      <h2 id="h-why">Why I built NeuroDo</h2>
+      <p>A rose can't grow in a crack in the concrete. A dandelion might. That doesn't mean something is wrong with the rose. It needs different ground.</p>
+      <p>That's what being neurodivergent in this world is like. Nothing is wrong with us. We're living in a world built for a different kind of brain, and it's a mismatch.</p>
+      <p>Years ago I started a self-love journey and stopped seeing myself as the problem. But my phone still couldn't keep up. I pieced together every alert and alarm it had, and things still slipped. Then I watched my daughter struggle the same way.</p>
+      <p>So I built NeuroDo to make the ground a little better for us to grow in. It remembers what you need to do and reminds you when it's time. For tasks you mark as hard, it offers short tools to help you settle and get ready, and can show you one small step at a time.</p>
+      <p>Because you have better things to do with your energy than chase a to-do list. You have a life to live, and the magical thing you came here to do.</p>
+      <p class="sign">Keslie Mack, founder</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16. Price. The price range and "coming soon" bits are set in /assets/js/main.js (CONFIG); the numbers here are only what shows if that script can't run. -->
+<section class="sec" aria-labelledby="h-price">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="h-price">A personal assistant anyone can afford. Here's how.</h2>
+      <!-- TESTING: remove this line when testing ends. -->
+      <p class="lede" data-testing-note>Testers get everything free during testing. Here's what NeuroDo will cost after that.</p>
+      <p>A personal assistant costs tens of thousands of dollars a year. NeuroDo costs what fits your life.</p>
+    </div>
+    <div class="price-grid">
+      <div class="card price">
+        <h3>Free, always:</h3>
+        <ul class="dots">
+          <li>Every kind of reminder, with real alarms</li>
+          <li>Answering out loud, and reading out loud while you're on the move</li>
+          <li>2 starters, 1 sequence and 1 routine</li>
+          <li>Places, found by address or where you are right now</li>
+          <li>Texts asking someone for help</li>
+          <li>The crisis tools</li>
+        </ul>
+      </div>
+      <div class="card price">
+        <h3>Paid, from <span data-config="priceLow">$5</span> to <span data-config="priceHigh">$20</span> a month, you choose:</h3>
+        <ul class="dots">
+          <li>No limits on starters, sequences and routines</li>
+          <li>Calendars</li>
+          <li>Searching for a place by name</li>
+          <!-- COMING SOON: texting when you leave. -->
+          <li>Texting someone when you leave, with drive-time minutes, <span class="soon-text">coming soon</span></li>
+          <!-- COMING SOON: coaching lessons. -->
+          <li>Coaching lessons, <span class="soon-text">coming soon</span> (the intro lessons are free)</li>
+        </ul>
+      </div>
+      <div class="card price wide">
+        <h3>How everyone gets in:</h3>
+        <ul class="dots">
+          <li>You pick your price, anywhere from <span data-config="priceLow">$5</span> to <span data-config="priceHigh">$20</span> a month. <span data-config="priceStandard">$10</span> is the standard. Change it any month, no questions.</li>
+          <li>Pay more, and you cover someone else. <span data-config="priceCoversOther">$20</span> covers a whole other person. Or add $1 to $10 a month to help a fellow neurodivergent who's struggling more than you are.</li>
+          <li>Try everything paid for 3 weeks, with no card.</li>
+          <li>NeuroDo tells you before every charge. If you stop using it for 90 days, your paid plan stops by itself.</li>
+        </ul>
+        <p class="fine">Going through a hard time? Ask us about free access.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17. Your privacy -->
+<section class="sec soft" aria-labelledby="h-privacy">
+  <div class="wrap narrow-text">
+    <h2 id="h-privacy">Your privacy</h2>
+    <ul class="privacy" role="list">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-wifi-slash"/></svg><span>Your reminders ring from your phone, even with no internet.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg><span>When you answer a reminder out loud, your voice is understood on your phone and never leaves it.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pencil-simple-slash"/></svg><span>NeuroDo never saves or sends what you write in a Writing Dump. It's deleted when you finish, unless you choose to copy it out yourself.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-prohibit"/></svg><span>No ads, ever.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span>Delete your account and everything in it, any time.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 18. Become a tester: the rainbow closing band -->
+<section class="band" id="become-a-tester" aria-labelledby="h-tester">
+  <div class="wrap band-in">
+    <img class="band-bow" src="/assets/logo/neurodo-bow-solid-white.svg" width="200" height="152" alt="">
+    <div class="band-card">
+      <h2 id="h-tester">Become a tester</h2>
+      <p>Get NeuroDo first, and help shape what it becomes.</p>
+      <form class="signup" data-signup-form novalidate>
+        <label for="email">Your email</label>
+        <div class="signup-row">
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="signup-hint signup-msg">
+          <button class="btn" type="submit">Become a tester</button>
+        </div>
+        <p class="hint" id="signup-hint">We'll email you when your spot is ready.</p>
+        <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>NeuroDo is made by Heretically Empowered, Inc.</p>
+    <p class="footer-links"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></p>
+    <p class="email">admin@neurodoapp.com</p>
+  </div>
+</footer>
 </body>
 </html>
