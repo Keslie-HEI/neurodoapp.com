@@ -169,6 +169,7 @@ function hubLines() {
     const ro = new ResizeObserver(later);
     ro.observe(hub);
     items.forEach((it) => ro.observe(it));
+    ro.observe(bow);
   }
   window.addEventListener("resize", later);
   window.addEventListener("load", later);
