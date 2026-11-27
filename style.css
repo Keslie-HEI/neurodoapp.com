@@ -9,6 +9,7 @@
 
 /* ---------- Colors (brief A4) and the logo rainbow (brand guide) */
 :root {
+  --s: 0.7; --bz: 10px;   /* the phone frames' size: inherited, and set per place below */
   --cream: #FBFAF6;
   --white: #FFFFFF;
   --ink: #16323A;
@@ -53,7 +54,8 @@ strong { font-weight: 600; }
 a { color: var(--teal); }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: var(--gutter); }
+/* 1320 wide (1240 of content): a little wider on laptops (Keslie, Nov 26). Body text stays in columns of about 60 to 70 characters. */
+.wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: var(--gutter); }
 
 /* ---------- Focus (keyboard) */
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
@@ -100,23 +102,44 @@ a { color: var(--teal); }
   box-decoration-break: clone;
 }
 
-/* ---------- Hero (section 1) */
+/* ---------- Hero (section 1). A sheer white gradient over the photo, behind the words (Keslie, Nov 26: "lighten the overlay",
+   not remove it). Wide screens: the words sit on the plain wall at the photo's left, the painter stays clear on the right.
+   Narrow screens: the photo first, fading softly into the cream under it, then the words. */
 .hero { padding-block: clamp(14px, 2.5vw, 40px) clamp(8px, 1.5vw, 16px); }
-.hero-grid { display: grid; gap: clamp(18px, 3vw, 56px); align-items: center; }
-.hero-media .photo {
-  width: 100%; aspect-ratio: 16 / 9; max-height: 32svh; min-height: 150px;
-  object-fit: cover; object-position: 72% 28%; border-radius: var(--radius);
+.hero-grid { display: grid; gap: 0; }
+.hero-media { position: relative; }
+.hero-media::after {
+  content: ""; position: absolute; inset: 0; border-radius: var(--radius) var(--radius) 0 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(251, 250, 246, 0) 50%, rgba(251, 250, 246, 0.6) 76%, rgba(251, 250, 246, 0.94) 95%, rgba(251, 250, 246, 0.97) 100%);
 }
+.hero-media .photo {
+  width: 100%; aspect-ratio: 16 / 9; max-height: 36svh; min-height: 170px;
+  object-fit: cover; object-position: 72% 28%; border-radius: var(--radius) var(--radius) 0 0;
+}
+.hero-copy { position: relative; z-index: 1; margin-top: -30px; }
 .hero h1 { font-size: clamp(30px, 2.6vw + 18px, 58px); line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.45em; }
 .lede { font-size: clamp(19px, 0.7vw + 15.5px, 24px); line-height: 1.45; }
 .hero .lede { margin-bottom: 1.1em; }
 .hero-cta { margin-bottom: 0.7em; }
 .quiet { color: var(--quiet); font-size: 16px; }
 @media (min-width: 900px) {
-  .hero-grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
-  .hero-media { grid-column: 2; grid-row: 1; }
-  .hero-copy { grid-column: 1; grid-row: 1; }
-  .hero-media .photo { aspect-ratio: 5 / 4; max-height: calc(100svh - var(--bar-h, 72px) - 64px); min-height: 320px; object-position: 76% 40%; }
+  .hero-grid {
+    position: relative; display: flex; align-items: center;
+    min-height: min(clamp(460px, 42vw, 620px), calc(100svh - var(--bar-h, 72px) - 2 * clamp(14px, 2.5vw, 40px)));
+  }
+  .hero-media { position: absolute; inset: 0 var(--gutter); }
+  .hero-media picture { height: 100%; }
+  .hero-media .photo { height: 100%; aspect-ratio: auto; max-height: none; min-height: 0; object-position: 30% 42%; border-radius: var(--radius); }
+  /* The plain wall on the photo's left is about 43% of its width: the words stay on it, and the sheer white fades out
+     past the easel, so the painter is never covered. */
+  .hero-media::after {
+    border-radius: var(--radius);
+    background: linear-gradient(90deg, rgba(251, 250, 246, 0.84) 0%, rgba(251, 250, 246, 0.78) 38%, rgba(251, 250, 246, 0.5) 50%, rgba(251, 250, 246, 0) 66%);
+  }
+  /* Over the photo, the small line is Ink, not Quiet gray, so it keeps 4.5 to 1 where the wall behind it is darker. */
+  .hero .quiet { color: var(--ink); }
+  .hero-copy { width: 43%; margin: 0; padding: clamp(28px, 3.2vw, 56px) 0 clamp(28px, 3.2vw, 56px) clamp(28px, 4vw, 64px); }
+  .hero h1 { font-size: clamp(30px, 2.6vw + 18px, 54px); }
 }
 
 /* ---------- Sections */
@@ -143,7 +166,8 @@ a { color: var(--teal); }
   .split.media-right > .media { order: 2; }
   /* The "One place" picture keeps its two-sided layout: beside the words only when there is room for it. */
   .split.oneplace { grid-template-columns: minmax(0, 1fr); }
-  .media .photo { aspect-ratio: 4 / 3; max-height: none; }
+  /* 3:2, not 4:3: with the wider page a 4:3 photo stood far taller than short sections' words beside it. */
+  .media .photo { aspect-ratio: 3 / 2; max-height: none; }
 }
 
 /* Soft ground shapes (A5, 3): wide screens only, one behind a photo, about a quarter showing past one corner. */
@@ -224,18 +248,13 @@ a { color: var(--teal); }
   display: grid; gap: 16px;
   grid-template-columns: minmax(0, 1fr);
 }
-/* Ten cards: one column, then two (5 rows), then five (2 rows), so no card is ever left alone on a row. */
-@media (min-width: 560px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } }
-.cards .card { margin: 0; }
-.cards .ic { display: block; margin-bottom: 12px; }
+/* Ten cards: one column, then two (5 rows), so no card is ever left alone on a row. The icon sits beside the words, which
+   keeps each pair of cards close to the same height (five narrow columns left big empty spaces under the short cards). */
+@media (min-width: 600px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; } }
+.cards .card { margin: 0; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 16px; padding-right: 44px; }
+.cards .ic { margin: 0; }
 .num { position: absolute; top: 18px; right: 18px; font-size: 16px; font-weight: 600; color: var(--quiet); line-height: 1; }
 .cards p { margin: 0; }
-/* Narrow: the icon beside the words keeps the ten cards short. */
-@media (max-width: 599px) {
-  .cards .card { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; padding-right: 40px; }
-  .cards .ic { margin: 0; }
-}
 .card-title { display: block; font-weight: 600; line-height: 1.35; margin-bottom: 4px; }
 .card-line { display: block; font-size: 16px; line-height: 1.5; color: var(--quiet); }
 
@@ -256,24 +275,38 @@ ul.dots:last-child { margin-bottom: 0; }
 }
 .tab:hover { border-color: var(--teal); }
 .tab[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: var(--white); font-weight: 600; }
+/* Every step shows in full, at every width: nothing scrolls sideways and nothing is cut at the edge (Keslie, Nov 26).
+   Wide: all the steps in one row. Medium: three in a row, or four as two rows of two. Narrow: one step per row, the
+   phone beside its words. The phone's size (--s) is picked for each width so the row always fits. */
 .steps {
-  list-style: none; margin: 0 calc(-1 * var(--gutter)); padding: 6px var(--gutter) 10px;
-  display: flex; gap: clamp(16px, 2vw, 28px);
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--gutter);
+  list-style: none; margin: 0; padding: 6px 0 0;
+  display: grid; justify-content: center; align-items: start; gap: 28px 24px;
+  grid-template-columns: repeat(3, auto);
+  --s: 0.7; --bz: 10px;
 }
-.steps:focus-visible { outline-offset: -3px; }
-.step { flex: none; width: calc(360px * var(--s) + 2 * var(--bz)); scroll-snap-align: start; --s: 0.7; --bz: 10px; }
-.step .phone { --s: inherit; }
-.step:first-child { margin-left: auto; }
-.step:last-child { margin-right: auto; }
+.steps.four { grid-template-columns: repeat(4, auto); }
+.step { width: calc(360px * var(--s) + 2 * var(--bz)); min-width: 0; }
 .step-words { margin: 14px 0 0; font-size: 16px; line-height: 1.5; }
 .step-n { font-weight: 700; }
+@media (max-width: 1249px) { .steps.four { --s: 0.55; gap: 28px 20px; } }
+@media (max-width: 1023px) {
+  .steps { --s: 0.56; gap: 24px 16px; }
+  .steps.four { --s: 0.7; grid-template-columns: repeat(2, auto); gap: 28px 24px; }
+}
+@media (max-width: 767px) {
+  .steps, .steps.four { grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 20px; --s: 0.44; --bz: 8px; }
+  .step { width: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: center; }
+  .step-words { margin: 0; }
+}
+@media (max-width: 419px) { .steps, .steps.four { --s: 0.38; } .step { column-gap: 14px; } }
+@media (max-width: 339px) {
+  .steps, .steps.four { --s: 0.5; }
+  .step { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 12px; }
+}
 
 /* ---------- Phone frame (A5, 5): plain, dark, flat, facing forward. The screen inside is drawn at the app's
    own size (360 wide) and scaled with zoom, so its words stay sharp. */
 .phone {
-  --s: 0.7; --bz: 10px;
   width: calc(360px * var(--s) + 2 * var(--bz));
   padding: var(--bz);
   background: #14202B;
@@ -288,8 +321,6 @@ ul.dots:last-child { margin-bottom: 0; }
   font-family: "Lexend", system-ui, sans-serif; font-size: 14px; line-height: 1.4; text-align: left;
   -webkit-user-select: none; user-select: none; pointer-events: none;
 }
-@media (max-width: 420px) { .step, .phone { --s: 0.62; } }
-@media (max-width: 300px) { .step, .phone { --s: 0.5; --bz: 8px; } }
 
 /* A taller phone (20:9 is 360x800; this one is 360x880) so the whole Medicines card shows without scrolling. */
 .phone.tall .screen { height: 880px; }
@@ -353,7 +384,8 @@ ul.dots:last-child { margin-bottom: 0; }
 .a-type svg { width: 20px; height: 20px; }
 .a-words { font-size: 28px; font-weight: 700; line-height: 1.28; }
 .a-time { margin-top: 8px; font-size: 16px; color: #6346B0; line-height: 1.4; }
-.a-listen { margin: 12px 0 0; font-size: 16px; line-height: 1.4; color: #1B7F8E; }
+/* The app draws this line in Teal (#1B7F8E), 4.3 to 1 on #F4F3F0; the page uses Teal deep so it meets AA (4.5 to 1). */
+.a-listen { margin: 12px 0 0; font-size: 16px; line-height: 1.4; color: #14606A; }
 .a-stack { display: flex; flex-direction: column; gap: 10px; }
 .a-stack.tight { gap: 8px; }
 .a-gap8 { margin-top: 8px; } .a-gap10 { margin-top: 10px; } .a-gap12 { margin-top: 12px; }
@@ -403,29 +435,46 @@ ul.dots:last-child { margin-bottom: 0; }
   font-size: 16px; font-weight: 500; line-height: 1.35;
 }
 
-/* ---------- Section 11: the Medicines phone frame */
-.phone-media { display: flex; justify-content: center; }
+/* ---------- Section 11: two Medicines phone frames side by side, at every width (never cut, never scrolled) */
+/* 0.6 on wide screens, so the two phones end close to where the words beside them end. */
+.phone-media { display: flex; justify-content: center; align-items: flex-start; gap: 16px; --s: 0.6; }
+.split.meds { align-items: start; }
+@media (min-width: 900px) { .split.meds { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); } }
+@media (max-width: 1099px) { .phone-media { --s: 0.5; } }
+@media (max-width: 899px) { .phone-media { --s: 0.62; } }
+@media (max-width: 599px) { .phone-media { --s: 0.5; gap: 12px; } }
+@media (max-width: 519px) { .phone-media { --s: 0.46; --bz: 8px; } }
+@media (max-width: 419px) { .phone-media { --s: 0.39; } }
+@media (max-width: 359px) { .phone-media { flex-direction: column; align-items: center; --s: 0.5; } }
 
 /* ---------- Sections 12 and 13 */
-.pair-sec { padding-top: 0; }
 .pair { display: grid; gap: 20px; }
-@media (min-width: 800px) { .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; } }
+/* Side by side only when each card is wide enough that the two end close together; until then one above the other,
+   in a reading-width column. */
+.pair { max-width: 780px; margin-inline: auto; }
+@media (min-width: 1100px) { .pair { max-width: 1320px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; } }
 .small-card h2 { font-size: clamp(20px, 0.9vw + 16.5px, 30px); }
 
-/* ---------- Section 15: Keslie's photo (4:5). On narrow screens a shorter crop that keeps her whole face:
-   a 2.2:1 strip of a portrait would cut her face, so it is 4:3 there, and never wider than the 600px file. */
-.founder .media .photo.portrait { aspect-ratio: 4 / 3; max-height: 340px; object-position: 40% 10%; }
-.founder > .media { max-width: 600px; width: 100%; justify-self: center; }
-@media (min-width: 900px) {
-  .founder > .media { max-width: 440px; justify-self: center; }
-  .founder .media .photo.portrait { aspect-ratio: 4 / 5; max-height: none; object-position: 50% 50%; }
+/* ---------- Section 15: Keslie's photo. Always the whole 4:5 portrait (head and shoulders, never a wide crop of her face),
+   kept small: centered above the words on phones, a narrow column beside them on wider screens (Keslie, Nov 26). */
+.founder .media .photo.portrait { aspect-ratio: 4 / 5; max-height: none; object-position: 50% 0; }
+.founder > .media { width: min(100%, 260px); justify-self: center; }
+@media (min-width: 700px) {
+  /* The pair is centered, and the words keep a reading line of about 66 characters. */
+  .split.founder { grid-template-columns: clamp(220px, 26vw, 320px) minmax(0, 66ch); justify-content: center; gap: clamp(28px, 4vw, 64px); }
+  .founder > .media { width: 100%; justify-self: stretch; }
 }
-.sign { font-weight: 600; margin-top: 1.4em; }
+.sign { font-weight: 600; margin-top: 1.2em; }
 
-/* ---------- Section 16: price */
-.price-grid { display: grid; gap: 20px; margin-top: clamp(20px, 3vw, 32px); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 640px) { .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .price.wide { grid-column: 1 / -1; } }
-@media (min-width: 1000px) { .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .price.wide { grid-column: auto; } }
+/* ---------- Section 16: price. The three cards one above the other, each list in two columns on wider screens:
+   with 8 free items and 5 paid ones, cards side by side ended far apart. */
+.price-grid { display: grid; gap: 20px; margin-top: clamp(20px, 3vw, 32px); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .price ul.dots, .price-cols { column-count: 2; column-gap: clamp(28px, 4vw, 48px); }
+  .price-cols ul.dots { column-count: 1; margin-bottom: 0; }
+  .price li, .price-cols .fine { break-inside: avoid; }
+  .price ul.dots li:first-child { margin-top: 0; }
+}
 .fine { color: var(--quiet); font-size: 16px; margin-top: 1.2em; }
 
 /* ---------- Section 17: privacy */

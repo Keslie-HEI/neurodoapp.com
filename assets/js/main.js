@@ -6,11 +6,12 @@
    when this script can't run.
    ============================================================ */
 const CONFIG = {
-  // Price range (section 16). Keslie may raise the top to $30.
+  // Price range (section 16): $5 to $30 a month since Keslie's decision of Nov 26 (NeuroDo-FULL-BLUEPRINT.md, "Price and billing").
   priceLow: "$5",
-  priceHigh: "$20",
+  priceHigh: "$30",
   priceStandard: "$10",
-  priceCoversOther: "$20",       // "$20 covers a whole other person."
+  priceCoversOther: "$20",       // "$20 covers one other person,"
+  priceCoversTwo: "$30",         // "and $30 covers two."
   // Under the top button (section 1).
   platforms: "Android first, iPhone planned.",
 
