@@ -187,7 +187,7 @@
   </div>
 </section>
 
-<!-- 6. See it in action -->
+<!-- 6. See it in action. main.js plays each tab one step at a time; [data-tap] marks what the finger taps on that screen. Without JavaScript every step shows. -->
 <section class="sec action" aria-labelledby="h-action">
   <div class="wrap">
     <h2 id="h-action" class="col-center">See it in action</h2>
@@ -257,7 +257,7 @@
                 <div class="a-card needs ring">
                   <div class="a-ctitle">Text the babysitter</div>
                   <div class="a-small">Rang less than a minute ago</div>
-                  <div class="a-pair"><span class="a-btn main">Done</span><span class="a-btn second">On it</span></div>
+                  <div class="a-pair"><span class="a-btn main" data-tap>Done</span><span class="a-btn second">On it</span></div>
                   <span class="a-btn plain full">Put it off</span>
                 </div>
                 <div class="a-card needs ring a-gap12">
@@ -306,7 +306,7 @@
                 <div class="a-time">2:45 PM</div>
                 <div class="a-stack a-gap24">
                   <p class="a-text">Text Alex: I'm off the call. I'll be ready for lunch in 15 minutes.</p>
-                  <span class="a-btn main full">Open the text</span>
+                  <span class="a-btn main full" data-tap>Open the text</span>
                   <span class="a-btn plain full">Put it off</span>
                 </div>
               </div>
@@ -323,7 +323,7 @@
                 <div class="a-words">Lunch</div>
                 <div class="a-time">3:00 PM</div>
                 <div class="a-stack a-gap24">
-                  <span class="a-btn main full">Done</span>
+                  <span class="a-btn main full" data-tap>Done</span>
                   <span class="a-btn second full">On it</span>
                   <span class="a-btn plain full">Put it off</span>
                   <span class="a-btn plain full">Someone else did it</span>
@@ -350,7 +350,7 @@
                 <div class="a-time">5:12 PM</div>
                 <p class="a-text a-gap24">You're at the store. Your Groceries list has 6 items.</p>
                 <div class="a-stack tight a-gap12">
-                  <span class="a-btn main full">Open the list</span>
+                  <span class="a-btn main full" data-tap>Open the list</span>
                   <span class="a-btn plain full">Close</span>
                 </div>
               </div>
@@ -369,7 +369,7 @@
                 <div class="a-chips"><span class="a-chip on">Things to buy</span><span class="a-chip">Things to bring</span></div>
                 <div class="a-rows a-gap12">
                   <div class="a-row a-item"><span class="a-check"></span><span class="a-name grow">oat milk</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
-                  <div class="a-row a-item"><span class="a-check"></span><span class="a-name grow">rice</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
+                  <div class="a-row a-item"><span class="a-check" data-tap data-tap-check></span><span class="a-name grow">rice</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
                   <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">bread</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
                   <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">eggs</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
                   <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">apples</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
@@ -395,7 +395,7 @@
                   <span class="a-btn plain full">I got them, I just didn't check them off</span>
                   <span class="a-btn plain full">Get it somewhere else</span>
                   <span class="a-btn plain full">Get it next time I'm here</span>
-                  <span class="a-btn plain full">Ask someone to get it</span>
+                  <span class="a-btn plain full" data-tap>Ask someone to get it</span>
                   <span class="a-btn plain full">Put it off</span>
                   <span class="a-btn plain full">I don't need it</span>
                 </div>
@@ -410,7 +410,7 @@
               <div class="a-status"><span>5:42</span><span class="a-sys"><i></i><i></i><b></b></span></div>
               <div class="m-head"><span class="m-back"></span><span class="m-avatar">A</span><span class="m-name">Alex</span></div>
               <div class="m-thread"></div>
-              <div class="m-compose"><div class="m-field">They didn't have oat milk. Can you pick it up?</div><span class="m-send"></span></div>
+              <div class="m-compose"><div class="m-field">They didn't have oat milk. Can you pick it up?</div><span class="m-send" data-tap></span></div>
             </div>
           </div>
           <p class="step-words"><span class="step-n">4.</span> A text to your partner opens, ready to go: "They didn't have oat milk. Can you pick it up?" You tap Send.</p>

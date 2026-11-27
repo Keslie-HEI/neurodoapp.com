@@ -304,6 +304,112 @@ ul.dots:last-child { margin-bottom: 0; }
   .step { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 12px; }
 }
 
+/* One step at a time, like a short video (Keslie, Nov 27: "like one image, like a carousel, with an arrow that's obvious").
+   main.js wraps each tab's steps in .cx and sets the phone's size (--s) to fit the width. Without JavaScript the rules
+   above show every step at once. All the steps sit in the same grid cell, so the tallest one sets the height and the
+   section never jumps between steps. */
+.cx {
+  --s: 0.7; --bz: 8px; --ar: 48px; --ag: -4px; --cg: 0px;
+  --pw: calc(360px * var(--s) + 2 * var(--bz));
+  --ph: calc(800px * var(--s) + 2 * var(--bz));
+  position: relative;
+  margin-inline: calc(4px - var(--gutter));   /* phones: use the side gutters too, so the phone can be bigger */
+}
+.cx > .steps.is-carousel {
+  --s: inherit; --bz: inherit;
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 0; padding: 0;
+  touch-action: pan-y;   /* a sideways swipe changes the step; up and down still scrolls the page */
+  overflow-x: clip;       /* the steps waiting at the sides never widen anything */
+}
+.cx .step {
+  grid-area: 1 / 1; width: auto; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; row-gap: 0; column-gap: 0;
+  opacity: 0; visibility: hidden; transform: translateX(28px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+.cx .step.is-before { transform: translateX(-28px); }
+.cx .step.is-current { opacity: 1; visibility: visible; transform: none; transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s; }
+.cx .phone { margin-bottom: 60px; }   /* room for the dots and the Pause button under the phone */
+.cx .step-words {
+  width: 100%; margin: 0; padding-inline: calc(var(--gutter) - 4px);
+  font-size: 18px; line-height: 1.5;
+}
+.cx-arrow {
+  position: absolute; z-index: 2; top: calc(var(--ph) / 2 - var(--ar) / 2);
+  width: var(--ar); height: var(--ar); padding: 0; margin: 0;
+  display: grid; place-items: center;
+  border: 2px solid var(--white); border-radius: 50%;
+  background: var(--teal); color: var(--white);
+  box-shadow: 0 2px 8px rgba(22, 50, 58, 0.35);
+  cursor: pointer;
+}
+.cx-arrow:hover { background: var(--teal-deep); }
+.cx-arrow:focus-visible { border-radius: 50%; }
+.cx-arrow svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cx-prev { left: max(0px, calc(50% - var(--pw) / 2 - var(--ag) - var(--ar))); }
+.cx-next { right: max(0px, calc(50% - var(--pw) / 2 - var(--ag) - var(--ar))); }
+.cx-controls {
+  position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--ph) + 8px);
+  display: flex; align-items: center; justify-content: center; gap: 4px 10px;
+}
+.cx-dots { display: flex; }
+.cx-dot {
+  width: 44px; height: 44px; padding: 0; margin: 0; border: 0; border-radius: 50%;
+  background: transparent; display: grid; place-items: center; cursor: pointer;
+}
+.cx-dot::before {
+  content: ""; width: 14px; height: 14px; border-radius: 999px;
+  background: var(--white); border: 2px solid var(--edge);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+.cx-dot:hover::before { border-color: var(--teal); }
+.cx-dot[aria-current="step"]::before { width: 30px; background: var(--teal); border-color: var(--teal); }
+.cx-pause {
+  min-height: 44px; padding: 8px 16px 8px 12px; margin: 0;
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--edge); border-radius: 999px; background: var(--white); color: var(--ink);
+  font: inherit; font-size: 16px; font-weight: 600; line-height: 1.25; cursor: pointer;
+}
+.cx-pause:hover { border-color: var(--teal); }
+.cx-pause svg { width: 18px; height: 18px; fill: currentColor; }
+.cx-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* The finger tap: a soft circle that presses on the button the person would tap, then a ring that spreads out. */
+.cx [data-tap] { position: relative; }
+.cx [data-tap].is-tapped { filter: brightness(0.86); transform: scale(0.97); transition: transform 0.12s ease, filter 0.12s ease; }
+.tap-ring {
+  position: absolute; left: 50%; top: 50%; z-index: 3;
+  width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 34%, rgba(22, 50, 58, 0.38) 36% 100%);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 0 6px rgba(22, 50, 58, 0.3);
+  animation: tap-press 1.1s ease-out both;
+}
+.tap-ring::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 3px rgba(27, 127, 142, 0.6);
+  animation: tap-wave 0.7s ease-out 0.1s both;
+}
+@keyframes tap-press { 0% { transform: scale(0.4); opacity: 0; } 18% { transform: scale(1); opacity: 1; } 65% { transform: scale(0.94); opacity: 1; } 100% { transform: scale(0.9); opacity: 0; } }
+@keyframes tap-wave { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.1); opacity: 0; } }
+
+/* Tablets and up: the phone with an arrow on each side, its words beside it. */
+@media (min-width: 768px) {
+  .cx { --bz: 10px; --ar: 52px; --ag: 12px; --cg: 44px; width: max-content; max-width: 100%; margin-inline: auto; }
+  .cx .step {
+    display: grid; grid-template-columns: var(--pw) minmax(0, 20em); align-items: start;
+    column-gap: calc(var(--ag) + var(--ar) + var(--cg)); padding-left: calc(var(--ar) + var(--ag));
+  }
+  .cx .step-words { align-self: center; padding: 0 0 60px; font-size: clamp(18px, 0.45vw + 14px, 22px); }
+  .cx-prev { left: 0; }
+  .cx-next { left: calc(var(--ar) + 2 * var(--ag) + var(--pw)); right: auto; }
+  .cx-controls { right: auto; width: calc(var(--pw) + 2 * var(--ar) + 2 * var(--ag)); }
+}
+@media (max-width: 359px) { .cx { --ar: 44px; } }
+/* Very narrow (a small phone zoomed in): the dots and Pause take two rows. */
+@media (max-width: 299px) { .cx .phone { margin-bottom: 112px; } .cx-controls { flex-wrap: wrap; } }
+/* Less motion: nothing plays by itself (main.js), so there is nothing to pause. The arrows and dots still work. */
+@media (prefers-reduced-motion: reduce) { .cx-pause { display: none; } .tap-ring { display: none; } }
+
 /* ---------- Phone frame (A5, 5): plain, dark, flat, facing forward. The screen inside is drawn at the app's
    own size (360 wide) and scaled with zoom, so its words stay sharp. */
 .phone {

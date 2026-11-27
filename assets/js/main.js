@@ -95,6 +95,228 @@ function tabs() {
   });
 }
 
+/* ---------- Section 6: each tab plays its steps one at a time, like a short video (Keslie, Nov 27).
+   A finger taps the button marked [data-tap] on that screen, then the next step slides in. The last step taps,
+   holds, and starts again. It plays only while it's on screen, and not at all for people who asked for less motion.
+   Any arrow, dot, swipe or arrow key stops it; Play starts it again. Without this script every step shows at once. */
+function stepPlayers() {
+  const lists = Array.from(document.querySelectorAll(".action .panel > .steps"));
+  if (!lists.length) return;
+  const WAIT = 2500;      // on each step before the tap
+  const PER_WORD = 200;   // a little longer for long captions (each word over 10)
+  const TAP = 600;        // from the tap to the next step
+  const HOLD = 3000;      // on the last step after its tap, before starting again
+  const NS = "http://www.w3.org/2000/svg";
+  const players = [];
+  let paused = false;     // shared by the three tabs
+
+  const svgIcon = (d) => {
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 24 24");
+    s.setAttribute("aria-hidden", "true");
+    s.setAttribute("focusable", "false");
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", d);
+    s.appendChild(p);
+    return s;
+  };
+  const button = (cls, label) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = cls;
+    if (label) b.setAttribute("aria-label", label);
+    return b;
+  };
+  const PAUSE_ICON = "M6 4h4v16H6zM14 4h4v16h-4z";
+  const PLAY_ICON = "M7 4l13 8-13 8z";
+
+  const setPauseButtons = () => players.forEach((p) => p.updatePause());
+
+  lists.forEach((ol) => {
+    const panel = ol.closest(".panel");
+    const steps = Array.from(ol.children);
+    const n = steps.length;
+    if (!panel || n < 2) return;
+    const words = steps.map((s) => {
+      const c = s.querySelector(".step-words");
+      const num = c ? c.querySelector(".step-n") : null;
+      const text = c ? c.textContent.replace(num ? num.textContent : "", "").trim() : "";
+      return { text, count: text.split(/\s+/).filter(Boolean).length };
+    });
+
+    // Build: [prev] [the steps] [next], then the dots and Pause under the phone, then a polite live line.
+    const box = document.createElement("div");
+    box.className = "cx";
+    ol.before(box);
+    const prev = button("cx-arrow cx-prev", "Previous step");
+    prev.appendChild(svgIcon("M15 5l-7 7 7 7"));
+    const next = button("cx-arrow cx-next", "Next step");
+    next.appendChild(svgIcon("M9 5l7 7-7 7"));
+    const controls = document.createElement("div");
+    controls.className = "cx-controls";
+    const dotsBox = document.createElement("div");
+    dotsBox.className = "cx-dots";
+    const dots = steps.map((_, i) => {
+      const d = button("cx-dot", `Step ${i + 1} of ${n}`);
+      dotsBox.appendChild(d);
+      return d;
+    });
+    const pauseBtn = button("cx-pause");
+    const pauseLabel = document.createElement("span");
+    controls.append(dotsBox, pauseBtn);
+    const live = document.createElement("div");
+    live.className = "cx-live";
+    live.setAttribute("aria-live", "polite");
+    box.append(prev, ol, next, controls, live);
+    ol.classList.add("is-carousel");
+
+    let idx = 0;
+    let timers = [];
+    let onScreen = false;
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const stop = () => { timers.forEach(clearTimeout); timers = []; };
+
+    const clearTaps = (step) => {
+      step.querySelectorAll(".tap-ring").forEach((r) => r.remove());
+      step.querySelectorAll("[data-tap]").forEach((t) => {
+        t.classList.remove("is-tapped");
+        if (t.hasAttribute("data-tap-check")) t.classList.remove("on");
+      });
+    };
+    const tap = (step) => {
+      const t = step.querySelector("[data-tap]");
+      if (!t) return;
+      const ring = document.createElement("span");
+      ring.className = "tap-ring";
+      ring.setAttribute("aria-hidden", "true");
+      t.appendChild(ring);
+      t.classList.add("is-tapped");
+      if (t.hasAttribute("data-tap-check")) t.classList.add("on");   // the box gets its tick
+      setTimeout(() => t.classList.remove("is-tapped"), 220);
+    };
+
+    const show = (i) => {
+      const old = steps[idx];
+      idx = (i + n) % n;
+      clearTaps(steps[idx]);
+      steps.forEach((s, k) => {
+        s.classList.toggle("is-current", k === idx);
+        s.classList.toggle("is-before", k < idx);
+      });
+      dots.forEach((d, k) => {
+        if (k === idx) d.setAttribute("aria-current", "step");
+        else d.removeAttribute("aria-current");
+      });
+      if (old !== steps[idx]) setTimeout(() => { if (old !== steps[idx]) clearTaps(old); }, 450);
+    };
+
+    const canPlay = () => !paused && onScreen && !panel.hidden && !reducedMotion() && document.visibilityState === "visible";
+    const play = () => {
+      stop();
+      if (!canPlay()) return;
+      const step = steps[idx];
+      const wait = WAIT + Math.max(0, words[idx].count - 10) * PER_WORD;
+      const hasTap = !!step.querySelector("[data-tap]");
+      const last = idx === n - 1;
+      if (hasTap) later(wait, () => tap(step));
+      later(wait + TAP + (last && hasTap ? HOLD : 0), () => { show(idx + 1); play(); });
+    };
+
+    // A person moved it: stop playing, and say where they are.
+    const goByHand = (i) => {
+      stop();
+      if (!paused) { paused = true; setPauseButtons(); }
+      show(i);
+      live.textContent = "";
+      setTimeout(() => { live.textContent = `Step ${idx + 1} of ${n}. ${words[idx].text}`; }, 60);
+    };
+
+    prev.addEventListener("click", () => goByHand(idx - 1));
+    next.addEventListener("click", () => goByHand(idx + 1));
+    dots.forEach((d, i) => d.addEventListener("click", () => goByHand(i)));
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") goByHand(idx + 1);
+      else if (e.key === "ArrowLeft") goByHand(idx - 1);
+      else return;
+      e.preventDefault();
+    });
+    pauseBtn.addEventListener("click", () => {
+      paused = !paused;
+      setPauseButtons();
+      players.forEach((p) => p.play());
+    });
+
+    // Swipe left or right.
+    let sx = null, sy = 0;
+    ol.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      sx = e.clientX; sy = e.clientY;
+    });
+    ol.addEventListener("pointerup", (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) goByHand(idx + (dx < 0 ? 1 : -1));
+    });
+    ol.addEventListener("pointercancel", () => { sx = null; });
+
+    // The phone as big as the room allows: on phones at least about 0.7 of the app's size, so its words can be read.
+    const fit = () => {
+      if (panel.hidden) return;
+      const cs = getComputedStyle(box);
+      const px = (name) => parseFloat(cs.getPropertyValue(name)) || 0;
+      const ar = px("--ar"), ag = px("--ag"), bz = px("--bz"), cg = px("--cg");
+      const wide = window.matchMedia("(min-width: 768px)").matches;
+      const avail = panel.clientWidth - (parseFloat(cs.marginLeft) || 0) - (parseFloat(cs.marginRight) || 0);
+      let room = avail - 2 * ar - 2 * ag - 2 * bz;
+      if (wide) room -= cg + Math.min(300, avail * 0.3);   // leave the words a fair column
+      const bar = document.querySelector("[data-topbar]");
+      const tall = (window.innerHeight - (bar ? bar.offsetHeight : 64) - 80 - 2 * bz) / 800;
+      const s = Math.max(0.3, Math.min(0.8, room / 360, Math.max(wide ? 0.55 : 0.66, tall)));
+      box.style.setProperty("--s", s.toFixed(3));
+    };
+
+    const player = {
+      play,
+      fit,
+      updatePause() {
+        pauseLabel.textContent = paused ? "Play" : "Pause";
+        pauseBtn.replaceChildren(svgIcon(paused ? PLAY_ICON : PAUSE_ICON), pauseLabel);
+      },
+      setOnScreen(v) { onScreen = v; if (v) play(); else stop(); },
+    };
+    players.push(player);
+    player.updatePause();
+    show(0);
+    fit();
+
+    // A tab opened: start this tab again from step 1. A tab closed: stop it.
+    new MutationObserver(() => {
+      stop();
+      if (!panel.hidden) { show(0); fit(); play(); }
+    }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => player.setOnScreen(en.isIntersecting && en.intersectionRatio >= 0.3));
+      }, { threshold: [0, 0.3, 0.6] }).observe(box);
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(() => fit()).observe(panel);
+  });
+
+  let queued = false;
+  window.addEventListener("resize", () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; players.forEach((p) => p.fit()); });
+  });
+  document.addEventListener("visibilitychange", () => players.forEach((p) => p.play()));
+  const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const onRm = () => players.forEach((p) => p.play());
+  if (rm.addEventListener) rm.addEventListener("change", onRm);
+  else if (rm.addListener) rm.addListener(onRm);
+}
+
 /* ---------- Section 3: a rainbow line from every item to the bow, drawn from where each one really sits */
 function hubLines() {
   const hub = document.querySelector("[data-hub]");
@@ -253,5 +475,6 @@ applyConfig();
 watchTopBar();
 signupLinks();
 tabs();
+stepPlayers();
 hubLines();
 signupForm();
