@@ -6,6 +6,7 @@
 @font-face { font-family: "Lexend"; src: url("/assets/fonts/lexend-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lexend"; src: url("/assets/fonts/lexend-semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lexend"; src: url("/assets/fonts/lexend-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("/assets/fonts/source-serif-4-var.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
 
 /* ---------- Colors: dark for everyone, always (Keslie, Nov 27: near-black with the logo rainbow as the bright light).
    Contrast on the darkest and lightest surfaces they sit on: Ink 13.7 to 1 or more, Quiet 7.4 to 1 or more,
@@ -646,3 +647,10 @@ ul.dots:last-child { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Fonts (Keslie, Nov 28): serif for headlines and plain paragraphs; Lexend for anything small or bold,
+   because small bold serif letters run together. The phone pictures keep the app's own font. */
+body { font-family: "Source Serif 4", Georgia, serif; }
+h1, h2, h3, .motto { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: 0; }
+strong, b, .strong, .btn, button, input, label, .tab, .eyebrow, .num, .card-title, .card-line, .soon, .step-n, .step-words,
+.hub-item, .sign, .fine, .hint, .msg, .quiet, .topbar, .footer, .dots, .price h3 { font-family: "Lexend", system-ui, sans-serif; }
