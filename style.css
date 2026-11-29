@@ -633,7 +633,9 @@ ul.dots:last-child { margin-bottom: 0; }
 .hint { color: var(--quiet); font-size: 16px; margin: 12px 0 0; }
 .msg { margin: 8px 0 0; font-weight: 600; }
 .msg:empty { margin: 0; }
-.signup.sent .hint { display: none; }
+.signup.sent .hint, .signup.sent label, .signup.sent .signup-row { display: none; }
+.signup.sent .msg { display: flex; align-items: center; gap: 14px; margin: 0; padding: 20px 22px; border: 2px solid var(--teal); border-radius: 16px; background: var(--tint); font-size: 21px; line-height: 1.4; outline: none; }
+.signup.sent .msg .ic { width: 40px; height: 40px; }
 
 /* ---------- Footer: plain */
 .footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: 22px; font-size: 16px; }

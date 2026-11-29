@@ -456,7 +456,10 @@ function signupForm() {
     if (result === "sent") {
       form.classList.add("sent");
       input.value = "";
-      say(WORDS.sent);
+      // A big, clear box with a check mark, so nobody wonders whether it worked.
+      msg.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span></span>';
+      msg.querySelector("span").textContent = WORDS.sent;
+      msg.focus();
     } else if (result === "bad") {
       input.setAttribute("aria-invalid", "true");
       say(WORDS.badEmail);
