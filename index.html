@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0B0D12">
 <title>NeuroDo: the personal assistant anyone can afford</title>
 <meta name="description" content="NeuroDo remembers, plans ahead and reminds you at the right moment. A reminder app for neurodivergent adults 18 and over, with a sliding-scale price. Android first.">
+<link rel="canonical" href="https://neurodoapp.com/">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -15,15 +16,21 @@
 <meta property="og:url" content="https://neurodoapp.com/">
 <meta property="og:title" content="NeuroDo: the personal assistant anyone can afford">
 <meta property="og:description" content="Designed for brains with better things to think about than to-do lists. NeuroDo remembers, plans ahead and reminds. You do the rest.">
-<meta property="og:image" content="https://neurodoapp.com/assets/img/og.jpg">
+<meta property="og:image" content="https://neurodoapp.com/assets/img/share-2026-11-28.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A woman smiles as she paints a pastel canvas in her apartment.">
+<meta property="og:image:alt" content="NeuroDo: the reminder app built for neurodivergent adults. A woman smiles as she paints in her apartment.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/lexend-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lexend-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/assets/js/main.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://neurodoapp.com/#website","url":"https://neurodoapp.com/","name":"NeuroDo","publisher":{"@id":"https://neurodoapp.com/#org"}},
+ {"@type":"Organization","@id":"https://neurodoapp.com/#org","name":"NeuroDo","legalName":"Heretically Empowered, Inc.","url":"https://neurodoapp.com/","logo":"https://neurodoapp.com/favicon-192.png"}
+]}
+</script>
 </head>
 <body>
 <!-- ICON SPRITE: generated once from the app's NdIcons.kt and Phosphor Icons Regular. See the comment inside. -->
@@ -70,7 +77,7 @@
            Made from NeuroDo-brand-kit-bo/name-with-logo/NeuroDo_long_rainbow_dark_outline.png (cropped, 96px tall for sharp 2x). -->
       <img src="/assets/logo/neurodo-long-outlined.png" width="546" height="96" alt="NeuroDo">
     </a>
-    <a class="btn btn-small" href="#become-a-tester" data-signup>Become a tester</a>
+    <a class="btn btn-small" href="#become-a-tester" data-signup>Join the waitlist</a>
   </div>
 </header>
 
@@ -89,7 +96,7 @@
       <p class="eyebrow">A life assistant for neurodivergent adults</p>
       <h1 id="h-top">The personal assistant <span class="ribbon">anyone can afford.</span></h1>
       <p class="lede">Designed for brains with better things to think about than to-do lists.</p>
-      <p class="hero-cta"><a class="btn" href="#become-a-tester" data-signup>Become a tester</a></p>
+      <p class="hero-cta"><a class="btn" href="#become-a-tester" data-signup>Join the tester waitlist</a></p>
       <p class="quiet">For adults 18 and over. <span data-config="platforms">Android first, iPhone planned.</span></p>
     </div>
   </div>
@@ -706,13 +713,13 @@
   <div class="wrap band-in">
     <img class="band-bow" src="/assets/logo/neurodo-bow-solid-white.svg" width="200" height="152" alt="">
     <div class="band-card">
-      <h2 id="h-tester">Become a tester</h2>
-      <p>Get NeuroDo first, and help shape what it becomes.</p>
+      <h2 id="h-tester">Join the tester waitlist</h2>
+      <p>Testing hasn't started yet. Join the waitlist to get NeuroDo first and help shape what it becomes.</p>
       <form class="signup" data-signup-form novalidate>
         <label for="email">Your email</label>
         <div class="signup-row">
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="signup-hint signup-msg">
-          <button class="btn" type="submit">Become a tester</button>
+          <button class="btn" type="submit">Join the waitlist</button>
         </div>
         <p class="hint" id="signup-hint">We'll email you when your spot is ready.</p>
         <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>

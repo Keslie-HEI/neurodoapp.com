@@ -24,7 +24,7 @@ const CONFIG = {
 
 /* The sign-up messages. The first two are Keslie's words (brief, part C). */
 const WORDS = {
-  sent: "You're on the list. We'll email you when your spot is ready.",
+  sent: "You're on the tester waitlist. We'll email you when your spot is ready.",
   badEmail: "Check your email address and try again.",
   notThrough: "That didn't go through. Your email is still here, so you can try again in a moment.",
   sending: "Sending…",
