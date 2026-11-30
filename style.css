@@ -708,3 +708,6 @@ strong, b, .strong, .btn, button, input, label, .tab, .eyebrow, .num, .card-titl
   .trio li:nth-child(2) { margin-inline: 0; }
   .trio-words, .trio li:nth-child(2) .trio-words { margin-top: 1em; }
 }
+/* A tall photo in a side-by-side section (Jumpstart, Keslie Nov 29): keep it tall instead of the 3:2 crop. */
+.media .photo.tall { aspect-ratio: 3 / 4; object-position: 50% 35%; }
+@media (min-width: 900px) { .media .photo.tall { aspect-ratio: 2 / 3; max-height: 760px; } }
