@@ -83,22 +83,31 @@
 
 <main id="main" tabindex="-1">
 
-<!-- 1. Top -->
-<section class="hero" aria-labelledby="h-top">
+<!-- 1. Top. Keslie, Nov 29: a tall, narrow photo, bigger words, very little on the first screen, not cluttered.
+     Headline, one line, one button. Everything else is further down, nothing removed.
+     Photo: Keslie's Canva photo, social-media/photos/NeuroDo images/4.png (Nov 29), cropped tall: engrossed in what she loves. Headline = the tagline (Keslie, Nov 29). -->
+<section class="hero hero--fade" aria-labelledby="h-top">
   <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="h-top">NeuroDo remembers and reminds, so you can <span class="ribbon">sparkle.</span></h1>
+      <p class="hero-line">The reminder app built to support neurodivergent brains.</p>
+      <p class="hero-cta"><a class="btn btn-big" href="#become-a-tester" data-signup>Join the tester waitlist</a></p>
+    </div>
     <div class="hero-media">
       <picture>
-        <source type="image/webp" srcset="/assets/img/one-640.webp 640w, /assets/img/one-1024.webp 1024w, /assets/img/one-1600.webp 1600w, /assets/img/one-2400.webp 2400w" sizes="(min-width: 1320px) 1240px, (min-width: 900px) calc(100vw - 80px), calc(100vw - 32px)">
-        <img class="photo" src="/assets/img/one-1024.jpg" srcset="/assets/img/one-640.jpg 640w, /assets/img/one-1024.jpg 1024w, /assets/img/one-1600.jpg 1600w, /assets/img/one-2400.jpg 2400w" sizes="(min-width: 1320px) 1240px, (min-width: 900px) calc(100vw - 80px), calc(100vw - 32px)" width="2400" height="1340" alt="A woman smiles as she paints a pastel canvas at an easel in her apartment, with a teal wall and plants by the window." fetchpriority="high">
+        <source type="image/webp" srcset="/assets/img/hero-tall-810.webp">
+        <img class="photo" src="/assets/img/hero-tall-810.jpg" width="810" height="1080" alt="A woman sits cross-legged on her living room floor, absorbed in painting a canvas, with paints, plants and her phone left on the couch." fetchpriority="high">
       </picture>
     </div>
-    <div class="hero-copy">
-      <p class="eyebrow">A life assistant for neurodivergent adults</p>
-      <h1 id="h-top">The personal assistant <span class="ribbon">anyone can afford.</span></h1>
-      <p class="lede">Designed for brains with better things to think about than to-do lists.</p>
-      <p class="hero-cta"><a class="btn" href="#become-a-tester" data-signup>Join the tester waitlist</a></p>
-      <p class="quiet">For adults 18 and over. <span data-config="platforms">Android first, iPhone planned.</span></p>
-    </div>
+  </div>
+</section>
+
+<!-- Keslie, Nov 29: only the headline and the button above the fold; everything else from the top moved here, nothing removed. -->
+<section class="sec intro" aria-label="About NeuroDo">
+  <div class="wrap">
+    <p class="eyebrow">A life assistant for neurodivergent adults</p>
+    <p class="lede">Designed for brains with better things to think about than to-do lists.</p>
+    <p class="quiet"><strong class="hero-offer">First 25 testers free for life.</strong> Adults 18+. <span data-config="platforms">Android first, iPhone planned.</span></p>
   </div>
 </section>
 
@@ -715,6 +724,7 @@
     <div class="band-card">
       <h2 id="h-tester">Join the tester waitlist</h2>
       <p>Testing hasn't started yet. Join the waitlist to get NeuroDo first and help shape what it becomes.</p>
+      <p class="offer"><strong>The first 25 testers get NeuroDo free for life.</strong> That's the first 25 people who use it through the testing period and tell us what they think.</p>
       <form class="signup" data-signup-form novalidate>
         <label for="email">Your email</label>
         <div class="signup-row">

@@ -106,47 +106,34 @@ a { color: var(--teal); }
   box-decoration-break: clone;
 }
 
-/* ---------- Hero (section 1). A dark haze over the photo, behind the words (Keslie: keep a haze, Nov 26; dark, Nov 27).
-   Wide screens: the words sit on the plain wall at the photo's left, the painter stays clear on the right.
-   Narrow screens: the photo first, fading softly into the near-black under it, then the words. */
-.hero { padding-block: clamp(14px, 2.5vw, 40px) clamp(8px, 1.5vw, 16px); }
-.hero-grid { display: grid; gap: 0; }
-.hero-media { position: relative; }
-.hero-media::after {
-  content: ""; position: absolute; inset: 0; border-radius: var(--radius) var(--radius) 0 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(11, 13, 18, 0) 50%, rgba(11, 13, 18, 0.6) 76%, rgba(11, 13, 18, 0.94) 95%, rgba(11, 13, 18, 0.97) 100%);
+/* ---------- Hero (section 1). Keslie, Nov 29: tall, narrow photo; bigger words; very little on the first screen.
+   Phone: words first, then the photo fills the rest of the screen, so nothing is left empty.
+   Wide screens: words on the left, the tall photo on the right, both the height of the screen. */
+.hero { padding-block: 16px 8px; }
+.hero-grid { display: flex; flex-direction: column; gap: 22px; min-height: calc(100svh - var(--bar-h, 64px) - 24px); }
+.hero-copy { flex: none; }
+.hero h1 { font-size: clamp(38px, 2.4vw + 28px, 72px); line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.4em; }
+.hero-line { text-wrap: balance; font-size: clamp(21px, 0.6vw + 18px, 28px); line-height: 1.35; color: var(--teal-hover); margin-bottom: 0.9em; }
+.hero-cta { margin: 0; }
+.btn-big { font-size: 19px; padding: 16px 26px; }
+.hero-media { flex: 1 1 0; min-height: 260px; position: relative; }
+.hero-media picture { display: block; height: 100%; }
+.hero-media .photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); }
+@media (min-width: 900px) {
+  .hero { padding-block: 24px; }
+  .hero-grid { flex-direction: row; align-items: center; gap: clamp(32px, 5vw, 96px); min-height: 0;
+    height: min(calc(100svh - var(--bar-h, 72px) - 48px), 860px); }
+  .hero-copy { flex: 1 1 0; }
+  .hero-media { flex: none; height: 100%; aspect-ratio: 3 / 4; min-height: 0; }
 }
-.hero-media .photo {
-  width: 100%; aspect-ratio: 16 / 9; max-height: 36svh; min-height: 170px;
-  object-fit: cover; object-position: 72% 28%; border-radius: var(--radius) var(--radius) 0 0;
-}
-.hero-copy { position: relative; z-index: 1; margin-top: -30px; }
-.hero h1 { font-size: clamp(30px, 2.6vw + 18px, 58px); line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.45em; }
 .lede { font-size: clamp(19px, 0.7vw + 15.5px, 24px); line-height: 1.45; }
-.hero .lede { margin-bottom: 1.1em; }
-.hero-cta { margin-bottom: 0.7em; }
+/* The first 25 testers offer (Keslie, social media decisions line 83). Bold text stays Lexend (Nov 28 font decision). */
+.hero-offer { color: var(--teal-hover); font-weight: 600; }
+.offer { font-family: "Lexend", system-ui, sans-serif; border-left: 4px solid var(--teal); padding-left: 14px; }
+.offer strong { color: var(--teal-hover); }
 .quiet { color: var(--quiet); font-size: 16px; }
 /* The small line above the headline (Keslie, Nov 27). */
 .eyebrow { font-size: clamp(16px, 0.35vw + 14.5px, 19px); font-weight: 600; line-height: 1.35; color: var(--teal-hover); margin-bottom: 0.6em; letter-spacing: 0.01em; }
-@media (min-width: 900px) {
-  .hero-grid {
-    position: relative; display: flex; align-items: center;
-    min-height: min(clamp(460px, 42vw, 620px), calc(100svh - var(--bar-h, 72px) - 2 * clamp(14px, 2.5vw, 40px)));
-  }
-  .hero-media { position: absolute; inset: 0 var(--gutter); }
-  .hero-media picture { height: 100%; }
-  .hero-media .photo { height: 100%; aspect-ratio: auto; max-height: none; min-height: 0; object-position: 30% 42%; border-radius: var(--radius); }
-  /* The plain wall on the photo's left is about 43% of its width: the words stay on it, and the dark haze fades out
-     past the easel, so the painter is never covered. */
-  .hero-media::after {
-    border-radius: var(--radius);
-    background: linear-gradient(90deg, rgba(11, 13, 18, 0.74) 0%, rgba(11, 13, 18, 0.68) 38%, rgba(11, 13, 18, 0.4) 50%, rgba(11, 13, 18, 0) 66%);
-  }
-  /* Over the photo, the small line is Ink, not Quiet gray, so it keeps 4.5 to 1 where the wall behind it is lighter. */
-  .hero .quiet { color: var(--ink); }
-  .hero-copy { width: 43%; margin: 0; padding: clamp(28px, 3.2vw, 56px) 0 clamp(28px, 3.2vw, 56px) clamp(28px, 4vw, 64px); }
-  .hero h1 { font-size: clamp(30px, 2.6vw + 18px, 54px); }
-}
 
 /* ---------- Section 1b: Keslie's message (blueprint, "The message"). The quote is the moment: big, light on the
    near-black, between two short rainbow lines. Its size does the work, not bold. */
@@ -656,3 +643,35 @@ body { font-family: "Source Serif 4", Georgia, serif; }
 h1, h2, h3, .motto { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: 0; }
 strong, b, .strong, .btn, button, input, label, .tab, .eyebrow, .num, .card-title, .card-line, .soon, .step-n, .step-words,
 .hub-item, .sign, .fine, .hint, .msg, .quiet, .topbar, .footer, .dots, .price h3 { font-family: "Lexend", system-ui, sans-serif; }
+
+/* The short intro moved down from the top (Keslie, Nov 29). */
+.sec.intro { text-align: center; padding-block: clamp(28px, 3vw, 48px) 0; }
+.intro .lede { margin: 0 auto 0.6em; max-width: 34em; }
+.intro .eyebrow { margin-bottom: 0.4em; }
+
+/* ---------- Hero: the photo on top, fading into the black, the headline over the fade (Keslie chose this, Nov 29). */
+.hero--fade { padding-top: 0; }
+.hero--fade .hero-grid { gap: 0; }
+.hero--fade .hero-media { order: -1; margin-inline: calc(-1 * var(--gutter)); }
+.hero--fade .hero-media .photo { border-radius: 0; object-position: 50% 45%; }
+.hero--fade .hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11,13,18,0) 45%, rgba(11,13,18,.75) 78%, rgba(11,13,18,1) 100%); }
+.hero--fade .hero-copy { position: relative; z-index: 1; margin-top: -132px; }
+.hero--fade h1 { text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+@media (min-width: 900px) {
+  .hero--fade { padding-top: 24px; }
+  .hero--fade .hero-media { order: 0; margin-inline: 0; }
+  .hero--fade .hero-media .photo { border-radius: var(--radius); }
+  .hero--fade .hero-media::after { border-radius: var(--radius);
+    background: linear-gradient(90deg, rgba(11,13,18,1) 0%, rgba(11,13,18,.7) 18%, rgba(11,13,18,0) 42%); }
+  .hero--fade .hero-copy { margin: 0 -16% 0 0; }
+  .hero--fade .hero-grid { gap: 0; }
+}
+/* The hero button (Keslie, Nov 29): black, a rainbow outline, the same white as the headline. */
+.hero .btn-big { background: #000; color: var(--ink); border: 3px solid transparent;
+  background-image: linear-gradient(#000, #000), var(--rainbow); background-origin: border-box; background-clip: padding-box, border-box; }
+.hero .btn-big:hover { background-image: linear-gradient(#14181f, #14181f), var(--rainbow); color: #fff; }
+/* The top bar button matches the hero button (Keslie, Nov 29). Other buttons on the page stay teal. */
+.topbar .btn-small { background: #000; color: var(--ink); border: 2px solid transparent;
+  background-image: linear-gradient(#000, #000), var(--rainbow); background-origin: border-box; background-clip: padding-box, border-box; }
+.topbar .btn-small:hover { background-image: linear-gradient(#14181f, #14181f), var(--rainbow); color: #fff; }
