@@ -215,236 +215,70 @@
   </div>
 </section>
 
-<!-- 6. See it in action. main.js plays each tab one step at a time; [data-tap] marks what the finger taps on that screen. Without JavaScript every step shows. -->
+<!-- 6. See it in action. Keslie, Nov 29: not a how-to carousel. Three screens, slightly angled, that show off what NeuroDo does.
+     Words from the app (Words.kt): the ring buttons, "Just a reminder", hardDayBanner, feelingBetter, limitReached. The reminder's
+     own words ("You're home. Call Mom.") are what a person types. The carousel script finds no tabs here and does nothing. -->
 <section class="sec action" aria-labelledby="h-action">
   <div class="wrap">
     <h2 id="h-action" class="col-center">See it in action</h2>
-    <div class="tabs" role="tablist" aria-labelledby="h-action" data-tabs>
-      <button class="tab" role="tab" id="tab-theater" aria-controls="panel-theater" aria-selected="true">At the theater</button>
-      <button class="tab" role="tab" id="tab-call" aria-controls="panel-call" aria-selected="false" tabindex="-1">When a call ends</button>
-      <button class="tab" role="tab" id="tab-store" aria-controls="panel-store" aria-selected="false" tabindex="-1">At the store</button>
-    </div>
-
-    <!-- At the theater -->
-    <div class="panel" role="tabpanel" id="panel-theater" aria-labelledby="tab-theater">
-      <ol class="steps" role="list" aria-label="At the theater, step by step.">
-        <li class="step">
-          <div class="phone" role="img" aria-label="NeuroDo's Today screen. A card says: Do not disturb is on. Nothing rings until it's off. Under it, an End quiet now button. Coming up: Text the babysitter at 8:30 PM and Take evening medicine at 9:00 PM.">
-            <div class="screen" aria-hidden="true">
-              <div class="a-status"><span>7:32</span><span class="a-sys"><i></i><i></i><b></b></span></div>
-              <div class="a-top"><div class="a-date">Thursday, November 26</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
-              <div class="a-body">
-                <div class="a-card"><p class="a-text">Do not disturb is on. Nothing rings until it's off.</p><span class="a-btn plain">End quiet now</span></div>
-                <div class="a-label">Coming up</div>
-                <div class="a-rows">
-                  <div class="a-row"><div class="a-grow"><div class="a-name">Text the babysitter</div></div><div class="a-when"><b>8:30 PM</b><span>in 58 min</span></div><span class="a-arrow">›</span></div>
-                  <div class="a-row"><div class="a-grow"><div class="a-name">Take evening medicine</div></div><div class="a-when"><b>9:00 PM</b><span>in 1 hr 28 min</span></div><span class="a-arrow">›</span></div>
-                </div>
-              </div>
-              <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
-              <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
-            </div>
-          </div>
-          <p class="step-words"><span class="step-n">1.</span> You arrive at the theater. NeuroDo turns on Do not disturb.</p>
-        </li>
-        <li class="step">
-          <div class="phone" role="img" aria-label="NeuroDo's Today screen during the show. Do not disturb is on. Under Needs you now: Text the babysitter, waiting until Do not disturb ends, with Done, On it and Put it off buttons. Take evening medicine waits the same way below it.">
-            <div class="screen" aria-hidden="true">
-              <div class="a-status"><span>9:04</span><span class="a-sys"><i></i><i></i><b></b></span></div>
-              <div class="a-top"><div class="a-date">Thursday, November 26</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
-              <div class="a-body">
-                <div class="a-card"><p class="a-text">Do not disturb is on. Nothing rings until it's off.</p><span class="a-btn plain">End quiet now</span></div>
-                <div class="a-label">Needs you now</div>
-                <div class="a-card needs ring">
-                  <div class="a-ctitle">Text the babysitter</div>
-                  <div class="a-small">Waiting until Do not disturb ends</div>
-                  <div class="a-pair"><span class="a-btn main">Done</span><span class="a-btn second">On it</span></div>
-                  <span class="a-btn plain full">Put it off</span>
-                </div>
-                <div class="a-card needs ring a-gap12">
-                  <div class="a-ctitle">Take evening medicine</div>
-                  <div class="a-small">Waiting until Do not disturb ends</div>
-                  <div class="a-pair"><span class="a-btn main">Done</span><span class="a-btn second">On it</span></div>
-                  <span class="a-btn plain full">Put it off</span>
-                </div>
-              </div>
-              <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
-              <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
-            </div>
-          </div>
-          <p class="step-words"><span class="step-n">2.</span> During the show, reminders that come due wait.</p>
-        </li>
-        <li class="step">
-          <div class="phone" role="img" aria-label="NeuroDo's Today screen after the show. A card says: 2 reminders waited while Do not disturb was on, with the buttons Ring them one at a time and Put them in one checklist. Under Needs you now, Text the babysitter is ringing, and Take evening medicine is waiting for the one above.">
-            <div class="screen" aria-hidden="true">
-              <div class="a-status"><span>10:16</span><span class="a-sys"><i></i><i></i><b></b></span></div>
-              <div class="a-top"><div class="a-date">Thursday, November 26</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
-              <div class="a-body">
-                <div class="a-card needs"><p class="a-text">2 reminders waited while Do not disturb was on.</p><span class="a-btn plain full">Ring them one at a time</span><span class="a-btn plain full a-gap8">Put them in one checklist</span></div>
-                <div class="a-label">Needs you now</div>
-                <div class="a-card needs ring">
-                  <div class="a-ctitle">Text the babysitter</div>
-                  <div class="a-small">Rang less than a minute ago</div>
-                  <div class="a-pair"><span class="a-btn main" data-tap>Done</span><span class="a-btn second">On it</span></div>
-                  <span class="a-btn plain full">Put it off</span>
-                </div>
-                <div class="a-card needs ring a-gap12">
-                  <div class="a-ctitle">Take evening medicine</div>
-                  <div class="a-small">Waiting for the one above</div>
-                  <div class="a-pair"><span class="a-btn main">Done</span><span class="a-btn second">On it</span></div>
-                  <span class="a-btn plain full">Put it off</span>
-                </div>
-              </div>
-              <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
-              <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
-            </div>
-          </div>
-          <p class="step-words"><span class="step-n">3.</span> You leave. Do not disturb turns off, and the reminders that waited ring.</p>
-        </li>
-      </ol>
-    </div>
-
-    <!-- When a call ends -->
-    <div class="panel" role="tabpanel" id="panel-call" aria-labelledby="tab-call" hidden>
-      <ol class="steps" role="list" aria-label="When a call ends, step by step.">
-        <li class="step">
-          <div class="phone" role="img" aria-label="NeuroDo's Today screen at 2:00. A card says: Do not disturb is on. Nothing rings until it's off. Under it, an End quiet now button. Coming up: Walk Luna at 4:00 PM.">
-            <div class="screen" aria-hidden="true">
-              <div class="a-status"><span>2:00</span><span class="a-sys"><i></i><i></i><b></b></span></div>
-              <div class="a-top"><div class="a-date">Thursday, November 26</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
-              <div class="a-body">
-                <div class="a-card"><p class="a-text">Do not disturb is on. Nothing rings until it's off.</p><span class="a-btn plain">End quiet now</span></div>
-                <div class="a-label">Coming up</div>
-                <div class="a-rows">
-                  <div class="a-row"><div class="a-grow"><div class="a-name">Walk Luna</div></div><div class="a-when"><b>4:00 PM</b><span>in 2 hr</span></div><span class="a-arrow">›</span></div>
-                </div>
-              </div>
-              <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
-              <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
-            </div>
-          </div>
-          <p class="step-words"><span class="step-n">1.</span> Your 2:00 call starts. Do not disturb comes on.</p>
-        </li>
-        <li class="step">
-          <div class="phone" role="img" aria-label="NeuroDo ringing: Text Alex, 2:45 PM. Under it: Text Alex: I'm off the call. I'll be ready for lunch in 15 minutes. Buttons: Open the text, and Put it off.">
-            <div class="screen" aria-hidden="true">
-              <div class="a-status"><span>2:45</span><span class="a-sys"><i></i><i></i><b></b></span></div>
-              <div class="a-ring">
-                <div class="a-words">Text Alex</div>
-                <div class="a-time">2:45 PM</div>
-                <div class="a-stack a-gap24">
-                  <p class="a-text">Text Alex: I'm off the call. I'll be ready for lunch in 15 minutes.</p>
-                  <span class="a-btn main full" data-tap>Open the text</span>
-                  <span class="a-btn plain full">Put it off</span>
-                </div>
+    <ul class="trio" role="list">
+      <li>
+        <div class="phone" role="img" aria-label="NeuroDo ringing as you get home: Just a reminder. You're home. Call Mom. 6:10 PM. Buttons: Done, On it, Put it off.">
+          <div class="screen" aria-hidden="true">
+            <div class="a-status"><span>6:10</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+            <div class="a-ring">
+              <div class="a-type"><svg><use href="#i-radio-button"/></svg>Just a reminder</div>
+              <div class="a-words">You're home. Call Mom.</div>
+              <div class="a-time">6:10 PM</div>
+              <div class="a-stack a-gap24">
+                <span class="a-btn main full">Done</span>
+                <span class="a-btn second full">On it</span>
+                <span class="a-btn plain full">Put it off</span>
               </div>
             </div>
           </div>
-          <p class="step-words"><span class="step-n">2.</span> The call ends. Do not disturb turns off, and NeuroDo reminds you to text your partner. Tap Open the text, and it's ready to go: "I'm off the call. I'll be ready for lunch in 15 minutes." You tap Send.</p>
-        </li>
-        <li class="step">
-          <div class="phone" role="img" aria-label="NeuroDo ringing: Lunch, an Eating reminder, 3:00 PM. Buttons: Done, On it, Put it off, and Someone else did it.">
-            <div class="screen" aria-hidden="true">
-              <div class="a-status"><span>3:00</span><span class="a-sys"><i></i><i></i><b></b></span></div>
-              <div class="a-ring">
-                <div class="a-type"><svg><use href="#i-fork-knife"/></svg>Eating</div>
-                <div class="a-words">Lunch</div>
-                <div class="a-time">3:00 PM</div>
-                <div class="a-stack a-gap24">
-                  <span class="a-btn main full" data-tap>Done</span>
-                  <span class="a-btn second full">On it</span>
-                  <span class="a-btn plain full">Put it off</span>
-                  <span class="a-btn plain full">Someone else did it</span>
-                </div>
+        </div>
+        <p class="trio-words">You walk in the door, and it says your words.</p>
+      </li>
+      <li>
+        <div class="phone" role="img" aria-label="NeuroDo's Today screen on a hard day. A card says: Migraine day is on. Only what has to be done today rings. With an I'm feeling better button. Coming up: Lunch, Feed Luna, Evening medicine.">
+          <div class="screen" aria-hidden="true">
+            <div class="a-status"><span>11:40</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+            <div class="a-top"><div class="a-date">Monday, November 30</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
+            <div class="a-body">
+              <div class="a-card"><p class="a-text">Migraine day is on. Only what has to be done today rings.</p><span class="a-btn plain">I'm feeling better</span></div>
+              <div class="a-label">Coming up</div>
+              <div class="a-rows">
+                <div class="a-row"><div class="a-grow"><div class="a-name">Lunch</div></div><div class="a-when"><b>12:30 PM</b><span>in 50 min</span></div><span class="a-arrow">›</span></div>
+                <div class="a-row"><div class="a-grow"><div class="a-name">Feed Luna</div></div><div class="a-when"><b>5:00 PM</b><span>in 5 hr</span></div><span class="a-arrow">›</span></div>
+                <div class="a-row"><div class="a-grow"><div class="a-name">Evening medicine</div></div><div class="a-when"><b>9:00 PM</b><span>in 9 hr</span></div><span class="a-arrow">›</span></div>
               </div>
             </div>
+            <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
+            <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
           </div>
-          <p class="step-words"><span class="step-n">3.</span> 15 minutes after the call ends: "Lunch."</p>
-        </li>
-      </ol>
-    </div>
-
-    <!-- At the store -->
-    <div class="panel" role="tabpanel" id="panel-store" aria-labelledby="tab-store" hidden>
-      <ol class="steps four" role="list" aria-label="At the store, step by step.">
-        <li class="step">
-          <div class="phone" role="img" aria-label="NeuroDo ringing as you arrive: Groceries, 5:12 PM. It says: You're at the store. Your Groceries list has 6 items. Buttons: Open the list, and Close.">
-            <div class="screen" aria-hidden="true">
-              <div class="a-status"><span>5:12</span><span class="a-sys"><i></i><i></i><b></b></span></div>
-              <!-- The app's arrival ring for a store-linked Things to buy list (RingUi.kt AT_STORE, ListScreens.kt AtStoreButtons, Words.kt Ls.atStore). -->
-              <div class="a-ring">
-                <div class="a-type"><svg><use href="#i-radio-button"/></svg>Other</div>
-                <div class="a-words">Groceries</div>
-                <div class="a-time">5:12 PM</div>
-                <p class="a-text a-gap24">You're at the store. Your Groceries list has 6 items.</p>
-                <div class="a-stack tight a-gap12">
-                  <span class="a-btn main full" data-tap>Open the list</span>
-                  <span class="a-btn plain full">Close</span>
-                </div>
+        </div>
+        <p class="trio-words">On a hard day, only what has to be done today rings.</p>
+      </li>
+      <li>
+        <div class="phone" role="img" aria-label="NeuroDo's Today screen with the Medicines card open. Migraine medicine: 2 of 2 tablets in the last 24 hours. By the directions you entered, it's safe to take more at 2:00 PM tomorrow. Under it, an I took a dose button.">
+          <div class="screen" aria-hidden="true">
+            <div class="a-status"><span>4:05</span><span class="a-sys"><i></i><i></i><b></b></span></div>
+            <div class="a-top"><div class="a-date">Monday, November 30</div><span class="a-acct"><svg><use href="#i-user-circle"/></svg></span></div>
+            <div class="a-body">
+              <div class="a-rows a-gap16"><div class="a-row"><div class="a-grow"><div class="a-name">Manual starters</div></div><span class="a-arrow down">›</span></div></div>
+              <div class="a-card a-meds a-gap8">
+                <div class="a-medhead"><span class="a-ctitle sm">Medicines</span><span class="a-tri">▲</span></div>
+                <div class="a-med"><div class="a-name">Migraine medicine</div><div class="a-small sm">2 of 2 tablets in the last 24 hours. By the directions you entered, it's safe to take more at 2:00 PM tomorrow.</div><span class="a-btn plain full">I took a dose</span></div>
               </div>
             </div>
+            <div class="a-bottom"><span class="a-btn main grow"><svg><use href="#i-plus"/></svg>Add something</span><span class="a-btn quiet"><svg><use href="#i-moon"/></svg>Quiet</span></div>
+            <div class="a-tabs"><span class="on"><i><svg><use href="#i-bow"/></svg></i>Today</span><span><i><svg><use href="#i-bell"/></svg></i>Reminders</span><span><i><svg><use href="#i-arrows-clockwise"/></svg></i>Routines</span><span><i><svg><use href="#i-plan-boxes"/></svg></i>Sequences</span><span><i><svg><use href="#i-list-boxes"/></svg></i>Lists</span></div>
           </div>
-          <p class="step-words"><span class="step-n">1.</span> You arrive at the store, and NeuroDo reminds you about your grocery list.</p>
-        </li>
-        <li class="step">
-          <div class="phone" role="img" aria-label="NeuroDo's Groceries list, a Things to buy list. Oat milk and rice are not checked yet. Bread, eggs, apples and coffee are checked off.">
-            <div class="screen" aria-hidden="true">
-              <div class="a-status"><span>5:20</span><span class="a-sys"><i></i><i></i><b></b></span></div>
-              <div class="a-body a-pt20">
-                <div class="a-flabel">Name</div>
-                <div class="a-field">Groceries</div>
-                <div class="a-flabel">What is this list for?</div>
-                <div class="a-chips"><span class="a-chip on">Things to buy</span><span class="a-chip">Things to bring</span></div>
-                <div class="a-rows a-gap12">
-                  <div class="a-row a-item"><span class="a-check"></span><span class="a-name grow">oat milk</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
-                  <div class="a-row a-item"><span class="a-check" data-tap data-tap-check></span><span class="a-name grow">rice</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
-                  <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">bread</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
-                  <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">eggs</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
-                  <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">apples</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
-                  <div class="a-row a-item"><span class="a-check on"></span><span class="a-name grow">coffee</span><span class="a-x"><svg><use href="#i-x"/></svg></span></div>
-                </div>
-                <div class="a-additem a-gap10"><span class="a-field grow hint">Add an item</span><span class="a-btn plain">Add</span></div>
-              </div>
-            </div>
-          </div>
-          <p class="step-words"><span class="step-n">2.</span> You check things off as you go.</p>
-        </li>
-        <li class="step">
-          <div class="phone" role="img" aria-label="NeuroDo ringing as you leave: Groceries. You left the store with 1 item not checked off: oat milk. What do you want to do? Six buttons: I got them, I just didn't check them off. Get it somewhere else. Get it next time I'm here. Ask someone to get it. Put it off. I don't need it.">
-            <div class="screen" aria-hidden="true">
-              <div class="a-status"><span>5:41</span><span class="a-sys"><i></i><i></i><b></b></span></div>
-              <div class="a-ring">
-                <div class="a-type"><svg><use href="#i-radio-button"/></svg>Other</div>
-                <div class="a-words">Groceries</div>
-                <div class="a-time">5:41 PM</div>
-                <p class="a-text a-gap24">You left the store with 1 item not checked off: oat milk.</p>
-                <p class="a-text a-gap12">What do you want to do?</p>
-                <div class="a-stack tight a-gap10">
-                  <span class="a-btn plain full">I got them, I just didn't check them off</span>
-                  <span class="a-btn plain full">Get it somewhere else</span>
-                  <span class="a-btn plain full">Get it next time I'm here</span>
-                  <span class="a-btn plain full" data-tap>Ask someone to get it</span>
-                  <span class="a-btn plain full">Put it off</span>
-                  <span class="a-btn plain full">I don't need it</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="step-words"><span class="step-n">3.</span> You leave with oat milk still on the list. NeuroDo asks what to do with it.</p>
-        </li>
-        <li class="step">
-          <div class="phone" role="img" aria-label="The phone's own messages app, open to a new text to Alex that reads: They didn't have oat milk. Can you pick it up? Ready to send.">
-            <div class="screen a-msgapp" aria-hidden="true">
-              <div class="a-status"><span>5:42</span><span class="a-sys"><i></i><i></i><b></b></span></div>
-              <div class="m-head"><span class="m-back"></span><span class="m-avatar">A</span><span class="m-name">Alex</span></div>
-              <div class="m-thread"></div>
-              <div class="m-compose"><div class="m-field">They didn't have oat milk. Can you pick it up?</div><span class="m-send" data-tap></span></div>
-            </div>
-          </div>
-          <p class="step-words"><span class="step-n">4.</span> A text to your partner opens, ready to go: "They didn't have oat milk. Can you pick it up?" You tap Send.</p>
-        </li>
-      </ol>
-    </div>
+        </div>
+        <p class="trio-words">“Did I already take it?” It keeps the count for you.</p>
+      </li>
+    </ul>
   </div>
 </section>
 

@@ -675,3 +675,36 @@ strong, b, .strong, .btn, button, input, label, .tab, .eyebrow, .num, .card-titl
 .topbar .btn-small { background: #000; color: var(--ink); border: 2px solid transparent;
   background-image: linear-gradient(#000, #000), var(--rainbow); background-origin: border-box; background-clip: padding-box, border-box; }
 .topbar .btn-small:hover { background-image: linear-gradient(#14181f, #14181f), var(--rainbow); color: #fff; }
+/* See it in action (Keslie, Nov 29): the app's sheets, its Close link, a screen title, the time on a row, a switch,
+   the bar that shows after a dose, and the dim screen of a Migraine day. Same app colors as the other phone screens. */
+.screen.has-sheet { position: relative; }
+.a-scrim { position: absolute; inset: 0; background: rgba(20, 32, 43, 0.45); }
+.a-sheet { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 28px; background: #F4F3F0; border-radius: 26px 26px 0 0; }
+.a-sheethead { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.a-sheettitle { flex: 1; padding-top: 12px; font-size: 19px; font-weight: 600; line-height: 1.3; }
+.a-sheet .a-label { padding-top: 10px; }
+.a-link { padding: 14px 0 0; font-size: 15px; font-weight: 600; color: #14606A; text-decoration: underline; }
+.a-back { display: flex; align-items: center; gap: 6px; min-height: 40px; font-size: 17px; font-weight: 600; color: #14606A; }
+.a-title { font-size: 24px; font-weight: 700; line-height: 1.3; }
+.a-rt { flex: none; font-size: 13px; font-weight: 600; color: #4C6470; }
+.a-switch { flex: none; width: 52px; height: 32px; border-radius: 16px; border: 2px solid #7E8F94; background: #ECEBE7; position: relative; }
+.a-switch::after { content: ""; position: absolute; left: 6px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #7E8F94; }
+.a-bar { flex: none; display: flex; align-items: center; gap: 12px; margin: 0 12px 8px; padding: 14px 16px; border-radius: 12px; background: #1C2B30; color: #fff; font-size: 14px; line-height: 1.4; }
+.a-bar b { flex: none; color: #9FE3EC; font-weight: 600; }
+.screen.a-dim { filter: brightness(0.6); }
+.a-pair.snug .a-btn { padding: 8px; font-size: 15px; }
+/* See it in action, three angled screens (Keslie, Nov 29: show off, not a how-to). */
+.trio { list-style: none; margin: 1.4em 0 0; padding: 0; display: flex; justify-content: center; align-items: flex-start; gap: 0; flex-wrap: wrap; }
+.trio li { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 340px; }
+.trio .phone { transition: transform .3s; }
+.trio li:nth-child(1) .phone { transform: rotate(-6deg) translateY(28px); }
+.trio li:nth-child(2) { position: relative; z-index: 1; margin-inline: -18px; }
+.trio li:nth-child(3) .phone { transform: rotate(6deg) translateY(28px); }
+.trio-words { margin-top: 2.4em; padding-inline: 12px; font-size: clamp(17px, 0.4vw + 15px, 20px); line-height: 1.4; color: var(--ink); }
+.trio li:nth-child(2) .trio-words { margin-top: 1.2em; }
+@media (max-width: 899px) {
+  .trio { flex-direction: column; align-items: center; gap: 36px; }
+  .trio li:nth-child(n) .phone { transform: none; }
+  .trio li:nth-child(2) { margin-inline: 0; }
+  .trio-words, .trio li:nth-child(2) .trio-words { margin-top: 1em; }
+}
