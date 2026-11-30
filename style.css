@@ -711,3 +711,14 @@ strong, b, .strong, .btn, button, input, label, .tab, .eyebrow, .num, .card-titl
 /* A tall photo in a side-by-side section (Jumpstart, Keslie Nov 29): keep it tall instead of the 3:2 crop. */
 .media .photo.tall { aspect-ratio: 3 / 4; object-position: 50% 35%; }
 @media (min-width: 900px) { .media .photo.tall { aspect-ratio: 2 / 3; max-height: 760px; } }
+/* Keslie, Nov 29: no dead space beside long text. On wide screens a section's photo is as tall as its words. */
+@media (min-width: 900px) {
+  .split:not(.oneplace):not(.meds):not(.founder) { align-items: stretch; }
+  .split:not(.oneplace):not(.meds):not(.founder) > .media:not(.duo) > picture { display: block; height: 100%; }
+  .split:not(.oneplace):not(.meds):not(.founder) > .media:not(.duo) .photo,
+  .split:not(.oneplace):not(.meds):not(.founder) > .media:not(.duo) .photo.tall { height: 100%; aspect-ratio: auto; min-height: 380px; max-height: none; }
+}
+@media (min-width: 900px) {
+  .split:not(.oneplace):not(.meds):not(.founder) > .media:not(.duo) { min-height: 380px; }
+  .split:not(.oneplace):not(.meds):not(.founder) > .media:not(.duo) > picture { position: absolute; inset: 0; z-index: 1; }
+}
