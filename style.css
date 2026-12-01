@@ -722,3 +722,7 @@ strong, b, .strong, .btn, button, input, label, .tab, .eyebrow, .num, .card-titl
   .split:not(.oneplace):not(.meds):not(.founder) > .media:not(.duo) { min-height: 380px; }
   .split:not(.oneplace):not(.meds):not(.founder) > .media:not(.duo) > picture { position: absolute; inset: 0; z-index: 1; }
 }
+/* Trademark (Keslie, Nov 30): a small ™ by the logo, and one line in the footer. */
+.logo { display: inline-flex; align-items: flex-start; text-decoration: none; }
+.logo .tm { font-family: "Lexend", system-ui, sans-serif; font-size: 11px; line-height: 1; color: var(--quiet); margin-left: 2px; margin-top: 2px; }
+.tm-note { font-size: 13px; color: var(--quiet); }
