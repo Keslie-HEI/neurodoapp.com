@@ -13,10 +13,13 @@ const CONFIG = {
   priceCoversOther: "$20",       // "$20 covers one other person,"
   priceCoversTwo: "$30",         // "and $30 covers two."
   // Under the top button (section 1).
-  platforms: "Android first, iPhone planned.",
+  platforms: "Android and iPhone, tested at the same time.",
 
-  // Tester sign-ups (brief B3): NeuroDo's own Supabase project. The page can only ADD a row (email only);
+  // Tester sign-ups (brief B3): NeuroDo's own Supabase project. The page can only ADD a row (email, phone, and whether they want to test);
   // the database rules stop it from reading, changing or deleting anything.
+  // TESTER SPOTS: true while the first 25 Android + 25 iPhone tester spots are open. Set to false when they are full:
+  // the tester choice and the "first 25 testers" lines disappear, and the phone choice stays.
+  testersOpen: true,
   signupTable: "tester_signups",  // or "waitlist", if Keslie chooses that table instead
   supabaseUrl: "https://kpmxmxmwuaxhylnngqyl.supabase.co",
   supabaseKey: "sb_publishable_KooV4x_m4KA7k_LrLHvVJQ_-qpvCZrY", // publishable key: meant to be public
@@ -24,7 +27,11 @@ const CONFIG = {
 
 /* The sign-up messages. The first two are Keslie's words (brief, part C). */
 const WORDS = {
-  sent: "You're on the tester waitlist. We'll email you when your spot is ready.",
+  sent: "You're on the waitlist, and you asked to be a tester. We'll email you when your spot is ready.",
+  sentWaitlist: "You're on the waitlist. We'll email you when NeuroDo is ready for you.",
+  pickPhone: "Pick your phone, Android or iPhone.",
+  androidEmail: "On Android, please use the email for your Google account, the one signed in on your phone. That is how we send you early access.",
+  iphoneEmail: "On iPhone, any email works.",
   badEmail: "Check your email address and try again.",
   notThrough: "That didn't go through. Your email is still here, so you can try again in a moment.",
   sending: "Sending…",
@@ -34,6 +41,7 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 
 /* ---------- Fill in the values that change */
 function applyConfig() {
+  if (!CONFIG.testersOpen) document.querySelectorAll("[data-tester-only]").forEach((el) => { el.hidden = true; el.querySelectorAll("input").forEach((i) => { i.required = false; }); });
   document.querySelectorAll("[data-config]").forEach((el) => {
     const v = CONFIG[el.dataset.config];
     if (typeof v === "string") el.textContent = v;
@@ -412,6 +420,10 @@ function signupForm() {
   let sending = false;
 
   const say = (text) => { msg.textContent = text; };
+  const phoneHint = form.querySelector("#phone-hint");
+  form.querySelectorAll("input[name=phone]").forEach((r) => r.addEventListener("change", () => {
+    if (phoneHint) phoneHint.textContent = r.value === "android" ? WORDS.androidEmail : WORDS.iphoneEmail;
+  }));
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -424,6 +436,10 @@ function signupForm() {
       return;
     }
     input.removeAttribute("aria-invalid");
+    const phoneEl = form.querySelector('input[name=phone]:checked');
+    if (!phoneEl) { say(WORDS.pickPhone); form.querySelector('input[name=phone]').focus(); return; }
+    const testerEl = form.querySelector("input[name=tester]");
+    const wantsToTest = CONFIG.testersOpen && !!testerEl && testerEl.checked;
     sending = true;
     button.disabled = true;
     form.setAttribute("aria-busy", "true");
@@ -439,7 +455,7 @@ function signupForm() {
           "Content-Type": "application/json",
           Prefer: "return=minimal",
         },
-        body: JSON.stringify({ email }),   // the email only: the table fills in the date itself
+        body: JSON.stringify({ email, wants_to_test: wantsToTest, phone: phoneEl.value }),   // the table fills in the date itself
         signal: ctrl ? ctrl.signal : undefined,
       });
       if (timer) clearTimeout(timer);
@@ -456,9 +472,11 @@ function signupForm() {
     if (result === "sent") {
       form.classList.add("sent");
       input.value = "";
+      form.querySelectorAll("input[type=radio], input[type=checkbox]").forEach((r) => { r.checked = false; });
+      if (phoneHint) phoneHint.textContent = "";
       // A big, clear box with a check mark, so nobody wonders whether it worked.
       msg.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span></span>';
-      msg.querySelector("span").textContent = WORDS.sent;
+      msg.querySelector("span").textContent = wantsToTest ? WORDS.sent : WORDS.sentWaitlist;
       msg.focus();
     } else if (result === "bad") {
       input.setAttribute("aria-invalid", "true");

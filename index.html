@@ -23,15 +23,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/lexend-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lexend-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=20261130a">
-<script src="/assets/js/main.js" defer></script>
+<link rel="stylesheet" href="/style.css?v=20261201a">
+<script src="/assets/js/main.js?v=20261201a" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://neurodoapp.com/#website","url":"https://neurodoapp.com/","name":"NeuroDo","publisher":{"@id":"https://neurodoapp.com/#org"}},
  {"@type":"SoftwareApplication","@id":"https://neurodoapp.com/#app","name":"NeuroDo","url":"https://neurodoapp.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Android","description":"NeuroDo is a reminder app for neurodivergent adults, including people with ADHD, autism and AuDHD. It remembers and reminds at the right moment, so you can sparkle. Reminders can start when you arrive somewhere, leave, or get a text from someone you choose, and you can answer them out loud.","audience":{"@type":"PeopleAudience","audienceType":"Neurodivergent adults, including ADHD, autistic and AuDHD adults","suggestedMinAge":18},"publisher":{"@id":"https://neurodoapp.com/#org"}},
+ {"@type": "FAQPage", "@id": "https://neurodoapp.com/#faq", "mainEntity": [{"@type": "Question", "name": "Who is NeuroDo for?", "acceptedAnswer": {"@type": "Answer", "text": "NeuroDo is for neurodivergent adults 18 and over: ADHD, autism, AuDHD, or anyone whose brain doesn't keep track of these things. Coming soon: a version for teens 13 and up, family features, workday support, like a work mode, meeting prep and breaks, and much more."}}, {"@type": "Question", "name": "Is NeuroDo a planner?", "acceptedAnswer": {"@type": "Answer", "text": "No, it's a reminder genius. You don't have to plan your day around it. NeuroDo reads your calendar, shows your week, and reminds you at the right moment, so your brain is free for better things."}}, {"@type": "Question", "name": "Can I use it now?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. We're looking for our testers now: 25 on Android and 25 on iPhone. Join the waitlist, and check the tester box if you'd like to be one. Everyone on the waitlist gets NeuroDo as soon as the kinks are ironed out."}}, {"@type": "Question", "name": "Does it work on Android and iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. NeuroDo is being tested on Android and iPhone at the same time."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You sign in with your email, using a code we send you, so there's no password to remember. The only password is an optional extra one you can add to protect your medicine and supplement reminders backup."}}, {"@type": "Question", "name": "Will it ring if my phone is on silent or Do not disturb?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Reminders that have to be done today, and wake-up alarms, ring through silent and Do not disturb. You can turn that on or off for any reminder."}}, {"@type": "Question", "name": "Does it work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Reminders set for a day and time ring even with no internet. Place reminders work best with internet. Without it, your phone may take longer to notice you arriving or leaving. Starters that watch for something happening need a connection to notice it: a text, call or email from someone you chose, a Google calendar you connect, live traffic, and searching for a place."}}, {"@type": "Question", "name": "Will it drain my battery?", "acceptedAnswer": {"@type": "Answer", "text": "It's built not to. For place reminders, NeuroDo only watches the places that have a reminder waiting on them."}}, {"@type": "Question", "name": "Is my information private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your reminders, lists and places live on your phone. Your live location is never sent to us, and your voice never leaves your phone. NeuroDo only notices texts, emails and calls from people you choose, and never reads what an email says. Our server keeps a backup copy, so a new phone gets everything back. Your medicine and supplement reminders, and their doses, are backed up locked, so only you can open them, with an optional extra password. Our server only holds the locked copy, and we can't open it, so we can't hand them over, sell them, or share them with anyone. Searching for a place and live traffic use Google. We never sell your information or show ads, and you can delete everything any time. The full details are in our privacy policy."}}, {"@type": "Question", "name": "Does NeuroDo give medical advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reminds you and counts doses by the directions you enter. It never suggests a dose or tells you whether to take something."}}]},
  {"@type":"Organization","@id":"https://neurodoapp.com/#org","name":"NeuroDo","legalName":"Heretically Empowered, Inc.","url":"https://neurodoapp.com/","logo":"https://neurodoapp.com/favicon-192.png"}
 ]}
 </script>
+<style>.more-q{max-width:46em;margin:18px auto 0;text-align:left}</style>
 </head>
 <body>
 <!-- ICON SPRITE: generated once from the app's NdIcons.kt and Phosphor Icons Regular. See the comment inside. -->
@@ -92,7 +94,7 @@
     <div class="hero-copy">
       <h1 id="h-top">NeuroDo remembers and reminds, so you can <span class="ribbon">sparkle.</span></h1>
       <p class="hero-line">The reminder app built to support neurodivergent brains.</p>
-      <p class="hero-cta"><a class="btn btn-big" href="#become-a-tester" data-signup>Join the tester waitlist</a></p>
+      <p class="hero-cta"><a class="btn btn-big" href="#become-a-tester" data-signup>Join the waitlist</a></p>
     </div>
     <div class="hero-media">
       <picture>
@@ -108,7 +110,7 @@
   <div class="wrap">
     <p class="eyebrow">A life assistant for neurodivergent adults</p>
     <p class="lede">Designed for brains with better things to think about than to-do lists.</p>
-    <p class="quiet"><strong class="hero-offer">First 25 testers free for life.</strong> Adults 18+. <span data-config="platforms">Android first, iPhone planned.</span></p>
+    <p class="quiet"><strong class="hero-offer" data-tester-only>First 50 testers get it free for life, as long as they keep giving feedback.</strong> Adults 18+. <span data-config="platforms">Android and iPhone, tested at the same time.</span></p>
   </div>
 </section>
 
@@ -173,7 +175,7 @@
 <section class="sec soft" aria-labelledby="h-brain">
   <div class="wrap">
     <div class="intro col col-center">
-      <h2 id="h-brain">It works the way your brain works</h2>
+      <h2 id="h-brain">It works the way a neurodivergent brain works</h2>
       <p class="lede">Because a neurodivergent brain built it.</p>
       <p>Your brain doesn't run on a clock. It runs on "when I get there," "when I'm off this call," "when I'm in the car." So does NeuroDo. A reminder, a whole sequence, or Do not disturb can start when:</p>
     </div>
@@ -491,7 +493,7 @@
     <div class="intro col col-center">
       <h2 id="h-price">A personal assistant anyone can afford. Here's how.</h2>
       <!-- TESTING: remove this line when testing ends. -->
-      <p class="lede" data-testing-note>Testers get everything free during testing. Here's what NeuroDo will cost after that.</p>
+      <p class="lede" data-testing-note>Testers use NeuroDo free. Here's what it will cost when it opens to everyone.</p>
       <p>A personal assistant costs tens of thousands of dollars a year. NeuroDo costs what fits your life.</p>
     </div>
     <div class="price-grid">
@@ -501,7 +503,7 @@
           <li>Every kind of reminder, with real alarms</li>
           <li>Answering out loud, and reading out loud while you're on the move</li>
           <li>As many day-and-time reminders as you want, including ones that repeat</li>
-          <li>2 other kinds of starters, 1 sequence, and 1 routine with the extras</li>
+          <li>2 other kinds of Starters, 1 Sequence, and 1 Routine with the extras</li>
           <li>Hard reminders, small steps and tools for hard moments, with no limit</li>
           <li>Places, found by address or where you are right now</li>
           <li>Texts asking someone for help</li>
@@ -509,9 +511,9 @@
         </ul>
       </div>
       <div class="card price">
-        <h3>Paid, from <span data-config="priceLow">$5</span> to <span data-config="priceHigh">$30</span> a month, you choose:</h3>
+        <h3>In the paid version:</h3>
         <ul class="dots">
-          <li>No limits on starters, sequences and routines</li>
+          <li>No limits on Starters, Sequences and Routines</li>
           <li>Calendars</li>
           <li>Searching for a place by name</li>
           <!-- COMING SOON: only the drive-time minutes (texting when you leave is built: blueprint "NeuroDo can text someone when the person leaves"). -->
@@ -525,14 +527,32 @@
         <div class="price-cols">
         <ul class="dots">
           <li>Start with everything paid, free for 3 weeks, with no card.</li>
-          <li>After 3 weeks, you choose: stay on the free plan, or pick your price, anywhere from <span data-config="priceLow">$5</span> to <span data-config="priceHigh">$30</span> a month. <span data-config="priceStandard">$10</span> is the standard. Change it any month, no questions.</li>
-          <li>Pay more, and you cover someone else. <span data-config="priceCoversOther">$20</span> covers one other person, and <span data-config="priceCoversTwo">$30</span> covers two. Or add $1 to $10 a month to help a fellow neurodivergent who's struggling more than you are.</li>
-          <li>NeuroDo tells you before every charge. If you stop using it for 90 days, your paid plan stops by itself.</li>
+          <li>After 3 weeks, you choose: stay on the free plan, or move to the paid version. We're still working out the plan costs, and we're keeping them affordable with a sliding scale.</li>
+          <li>We may also let people earn a share when someone they bring in pays.</li>
+          <li>NeuroDo tells you before every charge. If you don't use NeuroDo at all for 60 days, and none of your paid reminders are going off, we stop charging you. Nothing is deleted.</li>
         </ul>
         <p class="fine">Going through a hard time? Ask us about free access.</p>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Questions (Keslie, Nov 30): plain answers people and search engines can read. Facts match the price and privacy sections. -->
+<section class="sec" aria-labelledby="h-faq">
+  <div class="wrap col-center">
+    <h2 id="h-faq">Questions</h2>
+      <details class="qa"><summary>Who is NeuroDo for?</summary><p>NeuroDo is for neurodivergent adults 18 and over: ADHD, autism, AuDHD, or anyone whose brain doesn't keep track of these things. Coming soon: a version for teens 13 and up, family features, workday support, like a work mode, meeting prep and breaks, and much more.</p></details>
+      <details class="qa"><summary>Is NeuroDo a planner?</summary><p>No, it's a reminder genius. You don't have to plan your day around it. NeuroDo reads your calendar, shows your week, and reminds you at the right moment, so your brain is free for better things.</p></details>
+      <details class="qa"><summary>Can I use it now?</summary><p>Not yet. We're looking for our testers now: 25 on Android and 25 on iPhone. Join the waitlist, and check the tester box if you'd like to be one. Everyone on the waitlist gets NeuroDo as soon as the kinks are ironed out.</p></details>
+      <details class="qa"><summary>Does it work on Android and iPhone?</summary><p>Yes. NeuroDo is being tested on Android and iPhone at the same time.</p></details>
+      <details class="qa"><summary>Do I need an account?</summary><p>Yes. You sign in with your email, using a code we send you, so there's no password to remember. The only password is an optional extra one you can add to protect your medicine and supplement reminders backup.</p></details>
+      <details class="qa"><summary>Will it ring if my phone is on silent or Do not disturb?</summary><p>Yes. Reminders that have to be done today, and wake-up alarms, ring through silent and Do not disturb. You can turn that on or off for any reminder.</p></details>
+      <details class="qa"><summary>Does it work without internet?</summary><p>Reminders set for a day and time ring even with no internet. Place reminders work best with internet. Without it, your phone may take longer to notice you arriving or leaving. Starters that watch for something happening need a connection to notice it: a text, call or email from someone you chose, a Google calendar you connect, live traffic, and searching for a place.</p></details>
+      <details class="qa"><summary>Will it drain my battery?</summary><p>It's built not to. For place reminders, NeuroDo only watches the places that have a reminder waiting on them.</p></details>
+      <details class="qa"><summary>Is my information private?</summary><p>Yes. Your reminders, lists and places live on your phone. Your live location is never sent to us, and your voice never leaves your phone. NeuroDo only notices texts, emails and calls from people you choose, and never reads what an email says. Our server keeps a backup copy, so a new phone gets everything back. Your medicine and supplement reminders, and their doses, are backed up locked, so only you can open them, with an optional extra password. Our server only holds the locked copy, and we can't open it, so we can't hand them over, sell them, or share them with anyone. Searching for a place and live traffic use Google. We never sell your information or show ads, and you can delete everything any time. The full details are in our <a href="/privacy/">privacy policy</a>.</p></details>
+      <details class="qa"><summary>Does NeuroDo give medical advice?</summary><p>No. It reminds you and counts doses by the directions you enter. It never suggests a dose or tells you whether to take something.</p></details>
+      <p class="more-q"><a href="/faq/">More questions and answers</a></p>
   </div>
 </section>
 
@@ -542,8 +562,8 @@
     <div class="col col-center">
     <h2 id="h-privacy">Your privacy</h2></div>
     <ul class="privacy" role="list">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-wifi-slash"/></svg><span>Your reminders run on your phone, so they still ring with no internet. NeuroDo's server keeps a copy only so that signing in on a new phone brings them back.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-pill"/></svg><span>Your medicine data never goes to our servers. We can't hand over what we don't have.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-wifi-slash"/></svg><span>Your reminders are kept on your phone. NeuroDo's server keeps a copy only so that signing in on a new phone brings them back.</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pill"/></svg><span>The things you take, your medicines and supplements, are locked so only you can open them, with an optional extra password. Our server only holds the locked copy, and we can't open it, so we can't hand them over.</span></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-microphone"/></svg><span>When you answer a reminder out loud, your voice is understood on your phone and never leaves it.</span></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-pencil-simple-slash"/></svg><span>NeuroDo never saves or sends what you write in a Writing Dump. It's deleted when you finish, unless you choose to copy it out yourself.</span></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-prohibit"/></svg><span>No ads, ever.</span></li>
@@ -557,15 +577,25 @@
   <div class="wrap band-in">
     <img class="band-bow" src="/assets/logo/neurodo-bow-solid-white.svg" width="200" height="152" alt="">
     <div class="band-card">
-      <h2 id="h-tester">Join the tester waitlist</h2>
-      <p>Testing hasn't started yet. Join the waitlist to get NeuroDo first and help shape what it becomes.</p>
-      <p class="offer"><strong>The first 25 testers get NeuroDo free for life.</strong> That's the first 25 people who use it through the testing period and tell us what they think.</p>
+      <h2 id="h-tester">Join the waitlist</h2>
+      <p>Join the waitlist to be one of the first to get NeuroDo.</p>
+      <p class="offer" data-tester-only><strong>The first 50 testers get NeuroDo free for life, as long as they keep giving us feedback.</strong> That's 25 on Android and 25 on iPhone. We'll keep asking what you think, and you'll try each new feature as we add it.</p>
       <form class="signup" data-signup-form novalidate>
         <label for="email">Your email</label>
         <div class="signup-row">
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="signup-hint signup-msg">
-          <button class="btn" type="submit">Join the waitlist</button>
         </div>
+        <fieldset class="choice" data-choice-phone>
+          <legend>Which phone do you have?</legend>
+          <label><input type="radio" name="phone" value="android" required> Android</label>
+          <label><input type="radio" name="phone" value="iphone" required> iPhone</label>
+          <p class="hint" id="phone-hint" aria-live="polite"></p>
+        </fieldset>
+        <!-- TESTER CHOICE: hidden by CONFIG.testersOpen = false in assets/js/main.js when the 25 + 25 tester spots are full. -->
+        <div class="choice" data-choice-tester data-tester-only>
+          <label><input type="checkbox" name="tester" value="yes"> I'd also like to be a tester</label>
+        </div>
+        <button class="btn signup-btn" type="submit">Join the waitlist</button>
         <p class="hint" id="signup-hint">We'll email you when your spot is ready.</p>
         <p class="msg" id="signup-msg" role="status" aria-live="polite" tabindex="-1"></p>
       </form>

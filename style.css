@@ -620,7 +620,13 @@ ul.dots:last-child { margin-bottom: 0; }
 .hint { color: var(--quiet); font-size: 16px; margin: 12px 0 0; }
 .msg { margin: 8px 0 0; font-weight: 600; }
 .msg:empty { margin: 0; }
-.signup.sent .hint, .signup.sent label, .signup.sent .signup-row { display: none; }
+.signup .choice { border: 0; padding: 0; margin: 18px 0 0; }
+.signup .choice legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+.signup .choice label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; margin: 0 0 8px; border: 1.5px solid var(--edge); border-radius: 14px; background: var(--surface); font-weight: 500; cursor: pointer; }
+.signup .choice input { flex: 0 0 22px; width: 22px; height: 22px; min-height: 0; padding: 0; accent-color: var(--teal); }
+.signup .signup-btn { display: block; width: 100%; margin-top: 18px; }
+.signup.sent .hint, .signup.sent label, .signup.sent .signup-row, .signup.sent .choice, .signup.sent .signup-btn { display: none; }
+[data-tester-only][hidden] { display: none !important; }
 .signup.sent .msg { display: flex; align-items: center; gap: 14px; margin: 0; padding: 20px 22px; border: 2px solid var(--teal); border-radius: 16px; background: var(--tint); font-size: 21px; line-height: 1.4; outline: none; }
 .signup.sent .msg .ic { width: 40px; height: 40px; }
 
@@ -726,3 +732,8 @@ strong, b, .strong, .btn, button, input, label, .tab, .eyebrow, .num, .card-titl
 .logo { display: inline-flex; align-items: flex-start; text-decoration: none; }
 .logo .tm { font-family: "Lexend", system-ui, sans-serif; font-size: 11px; line-height: 1; color: var(--quiet); margin-left: 2px; margin-top: 2px; }
 .tm-note { font-size: 13px; color: var(--quiet); }
+/* Questions (Keslie, Nov 30) */
+.qa { max-width: 46em; margin: 0 auto 12px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+.qa summary { cursor: pointer; font-family: "Lexend", system-ui, sans-serif; font-weight: 600; font-size: clamp(17px, 0.4vw + 15.5px, 20px); }
+.qa p { margin-top: 10px; line-height: 1.5; }
+.qa-group { max-width: 46em; margin: 1.6em auto 0.7em; text-align: left; font-size: clamp(19px, 0.5vw + 16px, 24px); }
