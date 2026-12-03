@@ -13,7 +13,7 @@ const CONFIG = {
   priceCoversOther: "$20",       // "$20 covers one other person,"
   priceCoversTwo: "$30",         // "and $30 covers two."
   // Under the top button (section 1).
-  platforms: "Android and iPhone, tested at the same time.",
+  platforms: "Android and iPhone are both on the way. We'll email you when we're ready for you.",
 
   // Tester sign-ups (brief B3): NeuroDo's own Supabase project. The page can only ADD a row (email, phone, and whether they want to test);
   // the database rules stop it from reading, changing or deleting anything.
@@ -27,8 +27,8 @@ const CONFIG = {
 
 /* The sign-up messages. The first two are Keslie's words (brief, part C). */
 const WORDS = {
-  sent: "You're on the waitlist, and you asked to be a tester. We'll email you when your spot is ready.",
-  sentWaitlist: "You're on the waitlist. We'll email you when NeuroDo is ready for you.",
+  sent: "You're on the waitlist, and you asked to be a tester. We'll email you when we're ready for you.",
+  sentWaitlist: "You're on the waitlist. We'll email you when we're ready for you.",
   pickPhone: "Pick your phone, Android or iPhone.",
   androidEmail: "On Android, please use the email for your Google account, the one signed in on your phone. That is how we send you early access.",
   iphoneEmail: "On iPhone, any email works.",

@@ -12,6 +12,9 @@ h2 { font-size: 21px; margin: 32px 0 8px; }
 p, li { color: var(--text); }
 .soft { color: var(--soft); font-size: 15px; }
 a { color: var(--main); }
+/* Trademark (Keslie, Dec 2): a small ™ by the name at the top, and one line at the bottom, as on the landing page. */
+header .tm { font-size: 11px; font-weight: 400; line-height: 0; color: var(--soft); margin-left: 2px; vertical-align: super; }
+.tm-note { font-size: 13px; color: var(--soft); margin: 16px 0 0; }
 nav.foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); display:flex; flex-wrap: wrap; gap: 16px; font-size: 15px; }
 header a { display:flex; align-items:center; gap:10px; }
 .bow-small { width: 34px; height: auto; }
