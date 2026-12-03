@@ -824,3 +824,13 @@ ul.dots li::before { content: ""; position: absolute; left: -18px; top: .6em; wi
 .phone-media { gap: 72px; padding-block: 28px; }
 .duo-phone { padding: 28px; }
 @media (max-width: 899px) { .trio { gap: 64px; } .phone { --s: .62; } .phone-media { flex-wrap: wrap; gap: 56px; } }
+
+/* Fixes after the independent review (Dec 2). */
+/* The three phones stay in one row on tablets and small laptops. */
+@media (min-width: 900px) and (max-width: 1243px) { .trio { flex-wrap: nowrap; gap: clamp(20px, 3.5vw, 72px); } .trio li { flex: 0 1 340px; min-width: 0; } }
+/* The photo at the top fades into the page's black, not the old near-black. */
+.hero--fade .hero-media::after { background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.75) 78%, #000 100%); }
+@media (min-width: 900px) { .hero--fade .hero-media::after { background: linear-gradient(90deg, #000 0%, rgba(0,0,0,.7) 18%, rgba(0,0,0,0) 42%); } }
+/* Less motion: the glitter holds still even if the script didn't run. High contrast: the question arrows stay visible. */
+@media (prefers-reduced-motion: reduce) { .ribbon .gw { filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .65)); } .ribbon::before { filter: none; } }
+@media (forced-colors: active) { .qa summary::after { background: CanvasText; } }
