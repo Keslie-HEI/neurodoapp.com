@@ -499,3 +499,9 @@ tabs();
 stepPlayers();
 hubLines();
 signupForm();
+
+// The glitter on "sparkle" is an animated SVG filter. Hold it still for people who ask for less motion.
+if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const sprite = document.querySelector("svg.sprite");
+  if (sprite && sprite.pauseAnimations) sprite.pauseAnimations();
+}

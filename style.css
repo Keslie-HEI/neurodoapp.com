@@ -742,3 +742,85 @@ strong, b, .strong, .btn, button, input, label, .tab, .eyebrow, .num, .card-titl
 .qa summary { cursor: pointer; font-family: "Lexend", system-ui, sans-serif; font-weight: 600; font-size: clamp(17px, 0.4vw + 15.5px, 20px); }
 .qa p { margin-top: 10px; line-height: 1.5; }
 .qa-group { max-width: 46em; margin: 1.6em auto 0.7em; text-align: left; font-size: clamp(19px, 0.5vw + 16px, 24px); }
+
+/* ==========================================================================================================
+   The all-rainbow look (Keslie, Dec 2, 2026): black like the app, with the logo rainbow on outlines, headings,
+   highlighted words, icons and the question arrows. The words at the top stay white; only the personal
+   assistant line is rainbow there.
+   ========================================================================================================== */
+:root { --bg: #000; --surface: #0e0e0e; --surface-2: #1a1a1a; --tint: #111; --soon-bg: #1b1b1b;
+  --teal: #7FDDF0; --teal-hover: #B5ECF7;   /* the solid stand-in wherever a rainbow can't be drawn: focus rings, field outlines */
+  --rainbow-down: linear-gradient(180deg, #FF6B6B, #FFAE5C, #FFE066, #8EE37A, #7FDDF0, #7FA3FF, #BB8CFF, #FF8AD8); }
+
+/* Buttons: black with a rainbow outline. */
+.btn, .btn.signup-btn { background: linear-gradient(#000, #000) padding-box, var(--rainbow) border-box; border: 2px solid transparent; color: #fff; }
+.btn:hover { background: linear-gradient(#1c1c1c, #1c1c1c) padding-box, var(--rainbow) border-box; }
+
+/* Rainbow words: links, the line under the headline, the tester offer. */
+a:not(.btn):not(.logo):not(.skip), .hero-line, .hero-offer, .offer strong, .eyebrow {
+  background-image: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.offer { border-left: 4px solid transparent; border-image: var(--rainbow-down) 1; }
+
+/* Headings: the headline is white, the section headings are rainbow. Centered ones stay centered at their own width. */
+h1, h2 { width: fit-content; max-width: 100%; }
+h1 { color: #fff; }
+h2 { background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#h-message, #h-brain, #h-action, #h-price, #h-faq, #h-privacy, .band-card h2 { margin-inline: auto; }
+
+/* Under the photo: white words, nothing else (Keslie, Dec 2: fewer words, less rainbow). */
+.message h2 { background: none; color: #fff; }
+.message .lede { color: #fff; margin-top: 18px; }
+.message .offer-line { color: #fff; margin-top: 1.4rem; font-size: 1.05rem; }
+.hero-copy .hero-small { font-size: .95rem; color: #B9B4C4; margin: .6rem 0 0; }
+
+/* List dots and the question arrows. */
+ul.dots { list-style: none; }
+ul.dots li { position: relative; }
+ul.dots li::before { content: ""; position: absolute; left: -18px; top: .6em; width: 9px; height: 9px; border-radius: 50%;
+  background: conic-gradient(#FF6B6B, #FFE066, #8EE37A, #7FDDF0, #7FA3FF, #BB8CFF, #FF8AD8, #FF6B6B); }
+.qa summary { list-style: none; position: relative; padding-right: 36px; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: none; }
+.qa summary::after { content: ""; position: absolute; right: 0; top: 50%; width: 20px; height: 14px; margin-top: -7px;
+  background: var(--arrow, #BB8CFF); clip-path: polygon(0 25%, 15% 5%, 50% 55%, 85% 5%, 100% 25%, 50% 100%); }
+.qa[open] summary::after { transform: rotate(180deg); }
+/* Each question's arrow takes the next rainbow color. The questions start at the second child (after the heading). */
+.qa:nth-child(8n+2) { --arrow: #FF6B6B; } .qa:nth-child(8n+3) { --arrow: #FFAE5C; } .qa:nth-child(8n+4) { --arrow: #FFE066; }
+.qa:nth-child(8n+5) { --arrow: #8EE37A; } .qa:nth-child(8n+6) { --arrow: #7FDDF0; } .qa:nth-child(8n+7) { --arrow: #7FA3FF; }
+.qa:nth-child(8n+8) { --arrow: #BB8CFF; } .qa:nth-child(8n+9) { --arrow: #FF8AD8; }
+
+/* The word "sparkle": silver glitter letters in the headline's own font, on a rainbow glitter line (Keslie, Dec 2:
+   no haze around it). The glitter is the two SVG filters at the top of index.html. Fine glints and tiny glitter dots twinkle around it. */
+.ribbon { position: relative; background: none; }
+.ribbon .gw { display: inline-block; font: inherit; line-height: 1; letter-spacing: 0;
+  background: linear-gradient(100deg, #e9e9f2, #cfd0e0 30%, #f4f4fa 55%, #cdd3e6 80%, #eeeef6);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  text-shadow: none; filter: url(#ndsilver) drop-shadow(0 2px 0 rgba(0, 0, 0, .65)); }
+.ribbon::before { content: ""; position: absolute; left: 0; right: 0; bottom: -.14em; height: .6em; pointer-events: none;
+  background: var(--rainbow); filter: url(#ndglit);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 12 C 45 5, 85 16, 130 10 S 215 4, 296 10' fill='none' stroke='black' stroke-width='9' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 12 C 45 5, 85 16, 130 10 S 215 4, 296 10' fill='none' stroke='black' stroke-width='9' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.ribbon .tw { position: absolute; display: block; pointer-events: none; background: #fff !important;
+  clip-path: polygon(50% 0, 53% 45%, 100% 50%, 53% 55%, 50% 100%, 47% 55%, 0 50%, 47% 45%);
+  filter: drop-shadow(0 0 1.5px #fff); transform: translate(-50%, 0) scale(.6); animation: twfine 3s ease-in-out infinite; }
+@keyframes twfine { 0%, 100% { opacity: 0; transform: translate(-50%, 0) scale(.15); } 50% { opacity: 1; transform: translate(-50%, 0) scale(.6); } }
+.fleck { position: absolute; display: block; pointer-events: none; border-radius: 50%; z-index: 3; animation: fleck 1.8s ease-in-out infinite; }
+@keyframes fleck { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fleck { animation: none; opacity: .7; } .ribbon .tw { animation: none; opacity: .8; } }
+
+/* The phones: real app pictures, smaller and spaced out, with a soft white glow (Keslie, Dec 2: no glitter around them). */
+.screen.shot { background: #000; color: #E4DED3; }
+.screen.shot .a-sys i { background: #E4DED3; }
+.screen.shot .a-sys b { border-color: #E4DED3; background: linear-gradient(90deg, #E4DED3 65%, transparent 65%); }
+.screen.shot img { display: block; flex: none; width: 360px; height: 770px; max-width: none; }
+.phone.tall .screen.shot img { height: 850px; }
+.phone { --s: .54; position: relative; background: #1b1f27;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .55), 0 0 18px 2px rgba(255, 255, 255, .55), 0 0 38px 2px rgba(255, 255, 255, .22),
+    -14px 0 34px -8px rgba(255, 138, 216, .30), 14px 0 34px -8px rgba(127, 221, 240, .30); }
+.phone-media .phone, .duo-phone .phone { --s: .5; }
+.trio { gap: 72px; align-items: flex-start; padding-top: 24px; }
+.trio li:nth-child(2) { margin-inline: 0; }
+.phone-media { gap: 72px; padding-block: 28px; }
+.duo-phone { padding: 28px; }
+@media (max-width: 899px) { .trio { gap: 64px; } .phone { --s: .62; } .phone-media { flex-wrap: wrap; gap: 56px; } }
