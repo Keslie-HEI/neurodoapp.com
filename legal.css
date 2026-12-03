@@ -34,3 +34,13 @@ h3 { font-size: 18px; margin: 0 0 6px; }
 .card li { margin: 4px 0; }
 .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 15px; }
+
+/* The all-rainbow look, matching the home page (Dec 2, 2026): black, rainbow headings and links. */
+:root { --bg: #000; --surface: #0e0e0e; --border: #2a2a2a; --main: #7FDDF0;
+  --rainbow: linear-gradient(90deg, #FF6B6B, #FFAE5C, #FFE066, #8EE37A, #7FDDF0, #7FA3FF, #BB8CFF, #FF8AD8); }
+h1, h2 { width: fit-content; max-width: 100%; background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 { margin-inline: auto; }
+main a:not(header a) { background-image: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; text-decoration-color: #BB8CFF; }
+@media (forced-colors: active) { h1, h2, main a:not(header a) { background: none; color: revert; } }
+@media print { body { background: #fff; } h1, h2, p, li, main a:not(header a) { background: none; color: #000; } }
